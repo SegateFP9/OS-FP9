@@ -7,14 +7,17 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --primary: #1b3b5a;
-      --accent: #c0262d;
+      --blue-dark: #143252;
+      --blue-main: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --orange-main: #ea580c;
+      --orange-soft: #fff7ed;
       --bg: #eef2f6;
       --card: #ffffff;
-      --soft: #f4f7fa;
-      --border: #cfd8e3;
-      --text: #16202a;
-      --muted: #5b6b7c;
+      --soft: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
     }
 
     * {
@@ -28,7 +31,7 @@
       background: var(--bg);
       color: var(--text);
       padding: 16px 12px 92px;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .toolbar {
@@ -36,6 +39,7 @@
       margin: 0 auto 14px;
       background: var(--card);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--orange-main);
       border-radius: 10px;
       padding: 12px;
       display: flex;
@@ -68,13 +72,9 @@
     }
 
     .btn-nav {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bfdbfe;
     }
 
     .btn-whatsapp {
@@ -83,70 +83,75 @@
     }
 
     .btn-secondary {
-      background: #334155;
+      background: var(--blue-dark);
       color: #fff;
     }
 
     .btn-clear {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 6px 10px;
+      background: var(--orange-soft);
+      color: var(--orange-main);
+      border: 1px solid #fed7aa;
+      padding: 5px 10px;
       font-size: 12px;
     }
 
     /* Folha A4 / Documento OS */
     .os-sheet {
-      max-width: 820px;
+      max-width: 800px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
+      border-top: 5px solid var(--orange-main);
       border-radius: 10px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
     }
 
     .header {
       display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 16px;
+      grid-template-columns: 145px 1fr;
+      gap: 14px;
       align-items: center;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      border-bottom: 2px solid var(--blue-dark);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
     }
 
     .logo-box {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px;
     }
 
     .logo-svg {
-      width: 135px;
-      height: auto;
+      width: 128px;
+      height: 84px;
+      display: block;
     }
 
     .header-right {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .title-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       letter-spacing: 0.4px;
-      color: #0f172a;
+      color: var(--blue-dark);
     }
 
     .os-number-wrap {
@@ -154,19 +159,23 @@
       align-items: center;
       gap: 6px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--orange-main);
       font-size: 14px;
+      background: var(--orange-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #fed7aa;
     }
 
     .os-number-input {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 8px;
+      border: 1px solid #fdba74;
+      border-radius: 5px;
+      padding: 4px 7px;
       font-weight: 800;
-      color: var(--accent);
-      width: 175px;
-      font-size: 14px;
-      background: #fff8f8;
+      color: var(--orange-main);
+      width: 165px;
+      font-size: 13px;
+      background: #ffffff;
     }
 
     .meta-row {
@@ -174,10 +183,10 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--soft);
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
       border: 1px solid var(--border);
     }
 
@@ -192,14 +201,15 @@
       align-items: center;
       gap: 6px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
+      color: var(--blue-dark);
       cursor: pointer;
     }
 
     .tipo-option input[type="radio"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      accent-color: var(--orange-main);
       cursor: pointer;
     }
 
@@ -209,22 +219,25 @@
       gap: 6px;
       font-size: 13px;
       font-weight: 700;
+      color: var(--blue-dark);
     }
 
     .date-wrap input {
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 5px 8px;
+      padding: 4px 7px;
       font-size: 13px;
       background: #fff;
+      color: var(--text);
     }
 
     .client-box {
-      background: var(--soft);
-      border: 1px solid var(--border);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue-dark);
       border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
@@ -233,22 +246,22 @@
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--blue-dark);
     }
 
     input[type="text"],
     textarea {
       width: 100%;
-      border: 1px solid #b8c4d4;
+      border: 1px solid #94a3b8;
       border-radius: 6px;
-      padding: 9px 11px;
-      font-size: 15px;
+      padding: 8px 10px;
+      font-size: 14px;
       font-family: inherit;
       color: var(--text);
       background: #fff;
@@ -257,100 +270,107 @@
     input[type="text"]:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(27, 59, 90, 0.16);
+      border-color: var(--orange-main);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
     }
 
     .section-card {
-      border: 1px solid var(--primary);
+      border: 1px solid var(--blue-dark);
       border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       background: #fff;
     }
 
     .section-header {
-      background: var(--primary);
+      background: linear-gradient(90deg, var(--blue-dark) 0%, #1e40af 82%, var(--orange-main) 100%);
       color: #fff;
-      padding: 7px 12px;
-      font-size: 14px;
+      padding: 5px 11px;
+      font-size: 13px;
       font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
     .section-body {
-      padding: 8px;
+      padding: 6px 8px;
     }
 
     .section-body textarea {
       border: none;
       border-radius: 4px;
-      min-height: 76px;
+      min-height: 54px;
       resize: vertical;
       background: repeating-linear-gradient(
         to bottom,
         #ffffff 0px,
-        #ffffff 27px,
-        #e2e8f0 28px
+        #ffffff 23px,
+        #e2e8f0 24px
       );
-      line-height: 28px;
-      padding: 2px 8px;
+      line-height: 24px;
+      padding: 1px 6px;
+      font-size: 13.5px;
     }
 
     .section-body textarea:focus {
       box-shadow: none;
-      background-color: #f8fbff;
+      background-color: #fffaf5;
     }
 
     .agree-banner {
       text-align: center;
       font-style: italic;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      border: 1px solid #fed7aa;
+      border-left: 4px solid var(--orange-main);
+      background: var(--orange-soft);
+      border-radius: 7px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
     }
 
     .tech-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 5px;
+      margin-bottom: 7px;
     }
 
     .tech-tab {
-      background: #e2e8f0;
-      color: var(--text);
-      padding: 6px 10px;
-      font-size: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bfdbfe;
+      padding: 5px 8px;
+      font-size: 11.5px;
       border-radius: 6px;
       font-weight: 700;
     }
 
     .tech-tab.active {
-      background: var(--primary);
+      background: var(--orange-main);
       color: #fff;
+      border-color: var(--orange-main);
     }
 
     .signatures-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .sig-card {
       border: 1px solid var(--border);
+      border-top: 3px solid var(--blue-dark);
       border-radius: 8px;
-      padding: 12px;
-      background: #fafcff;
+      padding: 10px;
+      background: var(--soft);
     }
 
     .sig-card h3 {
-      font-size: 14px;
-      color: var(--primary);
-      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 4px;
     }
@@ -359,14 +379,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 8px;
+      margin-top: 6px;
       margin-bottom: 4px;
     }
 
     canvas.sig-canvas {
       width: 100%;
-      height: 115px;
-      border: 1px dashed #94a3b8;
+      height: 92px;
+      border: 1px dashed #64748b;
       border-radius: 6px;
       background: #fff;
       touch-action: none;
@@ -380,6 +400,89 @@
       text-align: center;
       color: var(--muted);
       min-height: 20px;
+    }
+
+    /* Estilo exclusivo durante a exportação para PDF (A4 página única limpa) */
+    .os-sheet.pdf-export {
+      width: 760px !important;
+      max-width: 760px !important;
+      padding: 12px 14px !important;
+      margin: 0 auto !important;
+      box-shadow: none !important;
+      border-radius: 6px !important;
+    }
+
+    .os-sheet.pdf-export .header {
+      gap: 10px !important;
+      padding-bottom: 8px !important;
+      margin-bottom: 8px !important;
+    }
+
+    .os-sheet.pdf-export .logo-box {
+      padding: 4px !important;
+    }
+
+    .os-sheet.pdf-export .logo-svg {
+      width: 112px !important;
+      height: 74px !important;
+    }
+
+    .os-sheet.pdf-export h1 {
+      font-size: 20px !important;
+    }
+
+    .os-sheet.pdf-export .client-box {
+      padding: 8px 10px !important;
+      margin-bottom: 8px !important;
+      gap: 10px !important;
+    }
+
+    .os-sheet.pdf-export .section-card {
+      margin-bottom: 7px !important;
+    }
+
+    .os-sheet.pdf-export .section-header {
+      padding: 4px 10px !important;
+      font-size: 12px !important;
+    }
+
+    .os-sheet.pdf-export .section-body {
+      padding: 4px 6px !important;
+    }
+
+    .os-sheet.pdf-export .section-body textarea {
+      min-height: 44px !important;
+      line-height: 20px !important;
+      font-size: 12.5px !important;
+      background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 19px,
+        #e2e8f0 20px
+      ) !important;
+    }
+
+    .os-sheet.pdf-export .agree-banner {
+      padding: 5px 8px !important;
+      margin-bottom: 8px !important;
+      font-size: 11.5px !important;
+    }
+
+    .os-sheet.pdf-export .signatures-grid {
+      gap: 10px !important;
+    }
+
+    .os-sheet.pdf-export .sig-card {
+      padding: 8px !important;
+    }
+
+    .os-sheet.pdf-export canvas.sig-canvas {
+      height: 74px !important;
+    }
+
+    .os-sheet.pdf-export .tech-tabs,
+    .os-sheet.pdf-export .btn-clear {
+      display: none !important;
     }
 
     @media (max-width: 680px) {
@@ -398,25 +501,7 @@
         grid-template-columns: 1fr;
       }
       h1 {
-        font-size: 22px;
-      }
-    }
-
-    @media print {
-      .toolbar,
-      .tech-tabs,
-      .btn-clear,
-      .status-bar {
-        display: none !important;
-      }
-      body {
-        background: #fff;
-        padding: 0;
-      }
-      .os-sheet {
-        box-shadow: none;
-        border: none;
-        padding: 0;
+        font-size: 21px;
       }
     }
   </style>
@@ -439,32 +524,31 @@
   <div class="os-sheet" id="osDocument">
     <div class="header">
       <div class="logo-box">
-        <!-- Logo vetorial da FP9 TECNIMA -->
-        <svg class="logo-svg" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="FP9 TECNIMA">
-          <circle cx="110" cy="30" r="22" fill="none" stroke="#64748b" stroke-width="2" />
-          <g fill="#475569">
-            <rect x="97" y="16" width="5" height="5" />
-            <rect x="104" y="16" width="5" height="5" />
-            <rect x="111" y="16" width="5" height="5" />
-            <rect x="118" y="16" width="5" height="5" />
-            <rect x="94" y="23" width="5" height="5" />
-            <rect x="101" y="23" width="5" height="5" />
-            <rect x="108" y="23" width="5" height="5" />
-            <rect x="115" y="23" width="5" height="5" />
-            <rect x="122" y="23" width="5" height="5" />
-            <rect x="97" y="30" width="5" height="5" />
-            <rect x="104" y="30" width="5" height="5" />
-            <rect x="111" y="30" width="5" height="5" />
-            <rect x="118" y="30" width="5" height="5" />
-            <rect x="101" y="37" width="5" height="5" />
-            <rect x="108" y="37" width="5" height="5" />
-            <rect x="115" y="37" width="5" height="5" />
+        <svg class="logo-svg" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg" aria-label="FP9 TECNIMA">
+          <circle cx="110" cy="28" r="20" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5" />
+          <g fill="#143252">
+            <rect x="99" y="16" width="4.5" height="4.5" />
+            <rect x="105" y="16" width="4.5" height="4.5" />
+            <rect x="111" y="16" width="4.5" height="4.5" />
+            <rect x="117" y="16" width="4.5" height="4.5" />
+            <rect x="96" y="22" width="4.5" height="4.5" />
+            <rect x="102" y="22" width="4.5" height="4.5" />
+            <rect x="108" y="22" width="4.5" height="4.5" />
+            <rect x="114" y="22" width="4.5" height="4.5" />
+            <rect x="120" y="22" width="4.5" height="4.5" />
+            <rect x="99" y="28" width="4.5" height="4.5" />
+            <rect x="105" y="28" width="4.5" height="4.5" />
+            <rect x="111" y="28" width="4.5" height="4.5" />
+            <rect x="117" y="28" width="4.5" height="4.5" />
+            <rect x="102" y="34" width="4.5" height="4.5" />
+            <rect x="108" y="34" width="4.5" height="4.5" />
+            <rect x="114" y="34" width="4.5" height="4.5" />
           </g>
-          <path d="M 38 62 C 16 78, 16 106, 38 122" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
-          <path d="M 182 62 C 204 78, 204 106, 182 122" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
-          <text x="110" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#1e293b">FP9</text>
-          <text x="110" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="16" fill="#1e293b">TECNIMA</text>
-          <text x="110" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="7.5" fill="#475569">CLÍNICA QUALIDADE EM INDÚSTRIA</text>
+          <path d="M 34 62 C 14 78, 14 108, 34 124" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 186 62 C 206 78, 206 108, 186 124" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />
+          <text x="110" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#143252">FP9</text>
+          <text x="110" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="16" fill="#ea580c">TECNIMA</text>
+          <text x="110" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#143252">CLÍNICA QUALIDADE EM INDÚSTRIA</text>
         </svg>
       </div>
 
@@ -548,7 +632,7 @@
           <input type="text" id="nomeResponsavel" class="flow-field" data-auto-next="true" placeholder="Nome de quem acompanhou" />
         </div>
         <div class="sig-pad-header">
-          <span style="font-size: 12px; font-weight: 700;">Assinatura:</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--blue-dark);">Assinatura:</span>
           <button type="button" class="btn-clear" onclick="clearCanvas('sigCliente')">Limpar</button>
         </div>
         <canvas id="sigCliente" class="sig-canvas"></canvas>
@@ -567,7 +651,7 @@
           <input type="text" id="nomeTecnico" value="Samuel de Morais" />
         </div>
         <div class="sig-pad-header">
-          <span style="font-size: 12px; font-weight: 700;">Assinatura:</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--blue-dark);">Assinatura:</span>
           <button type="button" class="btn-clear" onclick="clearCanvas('sigTecnico')">Limpar</button>
         </div>
         <canvas id="sigTecnico" class="sig-canvas"></canvas>
@@ -659,12 +743,12 @@
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const snapshot = canvas.width > 0 ? canvas.toDataURL() : null;
-        canvas.width = rect.width;
-        canvas.height = rect.height;
+        canvas.width = Math.max(rect.width, 200);
+        canvas.height = Math.max(rect.height, 60);
         ctx.lineWidth = 2.4;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = "#0f172a";
+        ctx.strokeStyle = "#143252";
         if (snapshot) {
           const img = new Image();
           img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -739,14 +823,38 @@
 
     async function gerarPdfBlob() {
       const element = document.getElementById("osDocument");
+      element.classList.add("pdf-export");
+
+      // Garante que todo texto digitado nas textareas fique visível na captura
+      const textareas = element.querySelectorAll("textarea");
+      const prevHeights = [];
+      textareas.forEach((ta, i) => {
+        prevHeights[i] = ta.style.height;
+        ta.style.height = "auto";
+        ta.style.height = Math.max(ta.scrollHeight, 44) + "px";
+      });
+
       const opt = {
-        margin: 6,
+        margin: [5, 5, 5, 5],
         filename: getFileName(),
         image: { type: "jpeg", quality: 0.96 },
-        html2canvas: { scale: 2, useCORS: true },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          windowWidth: 800,
+          scrollY: 0
+        },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
       };
-      return await html2pdf().set(opt).from(element).outputPdf("blob");
+
+      try {
+        return await html2pdf().set(opt).from(element).outputPdf("blob");
+      } finally {
+        textareas.forEach((ta, i) => {
+          ta.style.height = prevHeights[i];
+        });
+        element.classList.remove("pdf-export");
+      }
     }
 
     async function enviarParaGoogleDrive(pdfBlob, fileName) {
@@ -803,13 +911,11 @@
         const blob = await gerarPdfBlob();
         const file = new File([blob], fileName, { type: "application/pdf" });
 
-        // Salva no Drive se a URL do Apps Script estiver configurada
         if (GOOGLE_SCRIPT_URL) {
           statusBar.textContent = "Enviando cópia para o Google Drive...";
           await enviarParaGoogleDrive(blob, fileName);
         }
 
-        // Compartilha via WhatsApp / menu nativo do aparelho
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           statusBar.textContent = "Abrindo opções de compartilhamento...";
           await navigator.share({
