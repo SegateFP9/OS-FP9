@@ -8,7 +8,7 @@
   <style>
     :root {
       --blue-dark: #143252;
-      --blue-main: #1d4ed8;
+      --blue-mid: #1e40af;
       --blue-soft: #eff6ff;
       --orange-main: #ea580c;
       --orange-soft: #fff7ed;
@@ -95,7 +95,7 @@
       font-size: 12px;
     }
 
-    /* Folha A4 / Documento OS */
+    /* Formulário interativo na tela */
     .os-sheet {
       max-width: 800px;
       margin: 0 auto;
@@ -109,7 +109,7 @@
 
     .header {
       display: grid;
-      grid-template-columns: 145px 1fr;
+      grid-template-columns: 112px 1fr;
       gap: 14px;
       align-items: center;
       border-bottom: 2px solid var(--blue-dark);
@@ -117,20 +117,44 @@
       margin-bottom: 12px;
     }
 
-    .logo-box {
+    .logo-badge {
+      width: 112px;
+      height: 82px;
+      background: var(--blue-dark);
+      border: 2px solid var(--orange-main);
+      border-radius: 8px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: var(--blue-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
+      text-align: center;
       padding: 6px;
+      color: #ffffff;
     }
 
-    .logo-svg {
-      width: 128px;
-      height: 84px;
-      display: block;
+    .logo-badge .fp9 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .logo-badge .tecnima {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #fb923c;
+      margin-top: 3px;
+      line-height: 1.1;
+    }
+
+    .logo-badge .sub {
+      font-size: 6.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-top: 3px;
+      line-height: 1.1;
     }
 
     .header-right {
@@ -148,7 +172,7 @@
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       letter-spacing: 0.4px;
       color: var(--blue-dark);
@@ -278,17 +302,16 @@
       border: 1px solid var(--blue-dark);
       border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
       background: #fff;
     }
 
     .section-header {
-      background: linear-gradient(90deg, var(--blue-dark) 0%, #1e40af 82%, var(--orange-main) 100%);
+      background: linear-gradient(90deg, var(--blue-dark) 0%, var(--blue-mid) 82%, var(--orange-main) 100%);
       color: #fff;
-      padding: 5px 11px;
+      padding: 6px 11px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .section-body {
@@ -298,17 +321,17 @@
     .section-body textarea {
       border: none;
       border-radius: 4px;
-      min-height: 54px;
+      min-height: 64px;
       resize: vertical;
       background: repeating-linear-gradient(
         to bottom,
         #ffffff 0px,
-        #ffffff 23px,
-        #e2e8f0 24px
+        #ffffff 25px,
+        #e2e8f0 26px
       );
-      line-height: 24px;
-      padding: 1px 6px;
-      font-size: 13.5px;
+      line-height: 26px;
+      padding: 2px 6px;
+      font-size: 14px;
     }
 
     .section-body textarea:focus {
@@ -319,15 +342,15 @@
     .agree-banner {
       text-align: center;
       font-style: italic;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--blue-dark);
       border: 1px solid #fed7aa;
       border-left: 4px solid var(--orange-main);
       background: var(--orange-soft);
       border-radius: 7px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
     }
 
     .tech-tabs {
@@ -385,7 +408,7 @@
 
     canvas.sig-canvas {
       width: 100%;
-      height: 92px;
+      height: 100px;
       border: 1px dashed #64748b;
       border-radius: 6px;
       background: #fff;
@@ -402,92 +425,244 @@
       min-height: 20px;
     }
 
-    /* Estilo exclusivo durante a exportação para PDF (A4 página única limpa) */
-    .os-sheet.pdf-export {
-      width: 760px !important;
-      max-width: 760px !important;
-      padding: 12px 14px !important;
-      margin: 0 auto !important;
-      box-shadow: none !important;
-      border-radius: 6px !important;
+    /* Documento limpo de 2 páginas verticais para PDF */
+    .pdf-print-root {
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 740px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    .os-sheet.pdf-export .header {
-      gap: 10px !important;
-      padding-bottom: 8px !important;
-      margin-bottom: 8px !important;
+    .pdf-page {
+      width: 740px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid #ea580c;
+      border-radius: 6px;
     }
 
-    .os-sheet.pdf-export .logo-box {
-      padding: 4px !important;
+    .pdf-page-break {
+      page-break-before: always;
+      break-before: page;
     }
 
-    .os-sheet.pdf-export .logo-svg {
-      width: 112px !important;
-      height: 74px !important;
+    .pdf-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #143252;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .os-sheet.pdf-export h1 {
-      font-size: 20px !important;
+    .pdf-logo {
+      width: 96px;
+      height: 70px;
+      flex-shrink: 0;
+      background: #143252;
+      border: 2px solid #ea580c;
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 4px;
     }
 
-    .os-sheet.pdf-export .client-box {
-      padding: 8px 10px !important;
-      margin-bottom: 8px !important;
-      gap: 10px !important;
+    .pdf-logo .fp9 {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
     }
 
-    .os-sheet.pdf-export .section-card {
-      margin-bottom: 7px !important;
+    .pdf-logo .tecnima {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fb923c;
+      margin-top: 2px;
+      line-height: 1.1;
     }
 
-    .os-sheet.pdf-export .section-header {
-      padding: 4px 10px !important;
-      font-size: 12px !important;
+    .pdf-logo .sub {
+      font-size: 6px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      line-height: 1.1;
     }
 
-    .os-sheet.pdf-export .section-body {
-      padding: 4px 6px !important;
+    .pdf-header-info {
+      flex: 1;
     }
 
-    .os-sheet.pdf-export .section-body textarea {
-      min-height: 44px !important;
-      line-height: 20px !important;
-      font-size: 12.5px !important;
+    .pdf-title-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pdf-title-line h2 {
+      font-size: 20px;
+      font-weight: 900;
+      color: #143252;
+    }
+
+    .pdf-os-badge {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fdba74;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .pdf-meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #143252;
+    }
+
+    .pdf-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #143252;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .pdf-info-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e40af;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .pdf-info-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .pdf-box {
+      border: 1px solid #143252;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .pdf-box-head {
+      background: linear-gradient(90deg, #143252 0%, #1e40af 82%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+    }
+
+    .pdf-box-body {
+      min-height: 155px;
+      padding: 8px 10px;
+      font-size: 13px;
+      line-height: 24px;
+      color: #0f172a;
+      white-space: pre-wrap;
+      word-break: break-word;
       background: repeating-linear-gradient(
         to bottom,
         #ffffff 0px,
-        #ffffff 19px,
-        #e2e8f0 20px
-      ) !important;
+        #ffffff 23px,
+        #e2e8f0 24px
+      );
     }
 
-    .os-sheet.pdf-export .agree-banner {
-      padding: 5px 8px !important;
-      margin-bottom: 8px !important;
-      font-size: 11.5px !important;
+    .pdf-agree {
+      text-align: center;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #143252;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 4px solid #ea580c;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 14px;
     }
 
-    .os-sheet.pdf-export .signatures-grid {
-      gap: 10px !important;
+    .pdf-sigs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .os-sheet.pdf-export .sig-card {
-      padding: 8px !important;
+    .pdf-sig-card {
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #143252;
+      border-radius: 6px;
+      padding: 10px;
+      background: #f8fafc;
     }
 
-    .os-sheet.pdf-export canvas.sig-canvas {
-      height: 74px !important;
+    .pdf-sig-card h4 {
+      font-size: 13px;
+      color: #143252;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
     }
 
-    .os-sheet.pdf-export .tech-tabs,
-    .os-sheet.pdf-export .btn-clear {
-      display: none !important;
+    .pdf-sig-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+      min-height: 18px;
+    }
+
+    .pdf-sig-img-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 5px;
+      background: #ffffff;
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .pdf-sig-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
     @media (max-width: 680px) {
       .header {
         grid-template-columns: 1fr;
+        justify-items: center;
         text-align: center;
       }
       .title-row {
@@ -523,33 +698,10 @@
 
   <div class="os-sheet" id="osDocument">
     <div class="header">
-      <div class="logo-box">
-        <svg class="logo-svg" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg" aria-label="FP9 TECNIMA">
-          <circle cx="110" cy="28" r="20" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5" />
-          <g fill="#143252">
-            <rect x="99" y="16" width="4.5" height="4.5" />
-            <rect x="105" y="16" width="4.5" height="4.5" />
-            <rect x="111" y="16" width="4.5" height="4.5" />
-            <rect x="117" y="16" width="4.5" height="4.5" />
-            <rect x="96" y="22" width="4.5" height="4.5" />
-            <rect x="102" y="22" width="4.5" height="4.5" />
-            <rect x="108" y="22" width="4.5" height="4.5" />
-            <rect x="114" y="22" width="4.5" height="4.5" />
-            <rect x="120" y="22" width="4.5" height="4.5" />
-            <rect x="99" y="28" width="4.5" height="4.5" />
-            <rect x="105" y="28" width="4.5" height="4.5" />
-            <rect x="111" y="28" width="4.5" height="4.5" />
-            <rect x="117" y="28" width="4.5" height="4.5" />
-            <rect x="102" y="34" width="4.5" height="4.5" />
-            <rect x="108" y="34" width="4.5" height="4.5" />
-            <rect x="114" y="34" width="4.5" height="4.5" />
-          </g>
-          <path d="M 34 62 C 14 78, 14 108, 34 124" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />
-          <path d="M 186 62 C 206 78, 206 108, 186 124" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />
-          <text x="110" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#143252">FP9</text>
-          <text x="110" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="16" fill="#ea580c">TECNIMA</text>
-          <text x="110" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#143252">CLÍNICA QUALIDADE EM INDÚSTRIA</text>
-        </svg>
+      <div class="logo-badge" aria-label="FP9 TECNIMA">
+        <span class="fp9">FP9</span>
+        <span class="tecnima">TECNIMA</span>
+        <span class="sub">CLÍNICA QUALIDADE EM INDÚSTRIA</span>
       </div>
 
       <div class="header-right">
@@ -743,9 +895,9 @@
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const snapshot = canvas.width > 0 ? canvas.toDataURL() : null;
-        canvas.width = Math.max(rect.width, 200);
-        canvas.height = Math.max(rect.height, 60);
-        ctx.lineWidth = 2.4;
+        canvas.width = Math.max(rect.width, 220);
+        canvas.height = Math.max(rect.height, 80);
+        ctx.lineWidth = 2.5;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.strokeStyle = "#143252";
@@ -814,46 +966,168 @@
     initSignatureCanvas("sigCliente");
     initSignatureCanvas("sigTecnico");
 
-    // Geração do PDF e Compartilhamento
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatarDataBr(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return isoDate;
+    }
+
     function getFileName() {
       const num = (document.getElementById("osNumber").value || "OS").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
       const cli = (document.getElementById("cliente").value || "Cliente").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
       return `${num}_${cli}.pdf`;
     }
 
-    async function gerarPdfBlob() {
-      const element = document.getElementById("osDocument");
-      element.classList.add("pdf-export");
+    function construirFolhaPdf() {
+      const osNum = document.getElementById("osNumber").value || "";
+      const tipo = document.querySelector('input[name="tipoAtendimento"]:checked')?.value || "Preventivo";
+      const dataBr = formatarDataBr(document.getElementById("dataOs").value);
+      const cliente = document.getElementById("cliente").value || "";
+      const cidade = document.getElementById("cidade").value || "";
+      const defeito = document.getElementById("defeito").value || "";
+      const servicos = document.getElementById("servicos").value || "";
+      const equipamentos = document.getElementById("equipamentos").value || "";
+      const observacao = document.getElementById("observacao").value || "";
+      const nomeResp = document.getElementById("nomeResponsavel").value || "";
+      const nomeTec = document.getElementById("nomeTecnico").value || "";
 
-      // Garante que todo texto digitado nas textareas fique visível na captura
-      const textareas = element.querySelectorAll("textarea");
-      const prevHeights = [];
-      textareas.forEach((ta, i) => {
-        prevHeights[i] = ta.style.height;
-        ta.style.height = "auto";
-        ta.style.height = Math.max(ta.scrollHeight, 44) + "px";
-      });
+      const sigCliUrl = document.getElementById("sigCliente").toDataURL("image/png");
+      const sigTecUrl = document.getElementById("sigTecnico").toDataURL("image/png");
+
+      const root = document.createElement("div");
+      root.className = "pdf-print-root";
+
+      root.innerHTML = `
+        <div class="pdf-page">
+          <div class="pdf-header">
+            <div class="pdf-logo">
+              <span class="fp9">FP9</span>
+              <span class="tecnima">TECNIMA</span>
+              <span class="sub">CLÍNICA QUALIDADE EM INDÚSTRIA</span>
+            </div>
+            <div class="pdf-header-info">
+              <div class="pdf-title-line">
+                <h2>ORDEM DE SERVIÇO</h2>
+                <span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span>
+              </div>
+              <div class="pdf-meta-line">
+                <span>Atendimento: <strong>${escapeHtml(tipo)}</strong></span>
+                <span>Data: <strong>${escapeHtml(dataBr)}</strong></span>
+                <span>Página 1/2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdf-info-grid">
+            <div>
+              <div class="pdf-info-label">Cliente</div>
+              <div class="pdf-info-val">${escapeHtml(cliente)}</div>
+            </div>
+            <div>
+              <div class="pdf-info-label">Cidade</div>
+              <div class="pdf-info-val">${escapeHtml(cidade)}</div>
+            </div>
+          </div>
+
+          <div class="pdf-box">
+            <div class="pdf-box-head">1. Defeito Reclamado</div>
+            <div class="pdf-box-body">${escapeHtml(defeito)}</div>
+          </div>
+
+          <div class="pdf-box">
+            <div class="pdf-box-head">2. Serviços Efetuados</div>
+            <div class="pdf-box-body">${escapeHtml(servicos)}</div>
+          </div>
+        </div>
+
+        <div class="pdf-page pdf-page-break">
+          <div class="pdf-header">
+            <div class="pdf-logo">
+              <span class="fp9">FP9</span>
+              <span class="tecnima">TECNIMA</span>
+              <span class="sub">CLÍNICA QUALIDADE EM INDÚSTRIA</span>
+            </div>
+            <div class="pdf-header-info">
+              <div class="pdf-title-line">
+                <h2>ORDEM DE SERVIÇO — CONTINUAÇÃO</h2>
+                <span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span>
+              </div>
+              <div class="pdf-meta-line">
+                <span>Cliente: <strong>${escapeHtml(cliente)}</strong></span>
+                <span>Página 2/2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdf-box">
+            <div class="pdf-box-head">3. Equipamentos</div>
+            <div class="pdf-box-body">${escapeHtml(equipamentos)}</div>
+          </div>
+
+          <div class="pdf-box">
+            <div class="pdf-box-head">4. Observação</div>
+            <div class="pdf-box-body">${escapeHtml(observacao)}</div>
+          </div>
+
+          <div class="pdf-agree">
+            Declaro estar de acordo com o serviço realizado conforme descrito acima
+          </div>
+
+          <div class="pdf-sigs">
+            <div class="pdf-sig-card">
+              <h4>Responsável no Local</h4>
+              <div class="pdf-sig-name">Nome: ${escapeHtml(nomeResp)}</div>
+              <div class="pdf-sig-img-box">
+                <img src="${sigCliUrl}" alt="Assinatura Responsável" />
+              </div>
+            </div>
+
+            <div class="pdf-sig-card">
+              <h4>Técnico Responsável</h4>
+              <div class="pdf-sig-name">Nome: ${escapeHtml(nomeTec)}</div>
+              <div class="pdf-sig-img-box">
+                <img src="${sigTecUrl}" alt="Assinatura Técnico" />
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      return root;
+    }
+
+    async function gerarPdfBlob() {
+      const printRoot = construirFolhaPdf();
+      document.body.appendChild(printRoot);
 
       const opt = {
-        margin: [5, 5, 5, 5],
+        margin: [6, 6, 6, 6],
         filename: getFileName(),
         image: { type: "jpeg", quality: 0.96 },
         html2canvas: {
           scale: 2,
           useCORS: true,
-          windowWidth: 800,
+          width: 740,
+          windowWidth: 780,
+          scrollX: 0,
           scrollY: 0
         },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
       };
 
       try {
-        return await html2pdf().set(opt).from(element).outputPdf("blob");
+        return await html2pdf().set(opt).from(printRoot).outputPdf("blob");
       } finally {
-        textareas.forEach((ta, i) => {
-          ta.style.height = prevHeights[i];
-        });
-        element.classList.remove("pdf-export");
+        printRoot.remove();
       }
     }
 
@@ -890,7 +1164,7 @@
 
     document.getElementById("btnPdfOnly").addEventListener("click", async () => {
       try {
-        statusBar.textContent = "Gerando PDF...";
+        statusBar.textContent = "Gerando PDF em 2 páginas...";
         const blob = await gerarPdfBlob();
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
