@@ -617,4 +617,467 @@
     .pdf-footer {
       margin-top: 10px;
       padding-top: 7px;
-      border-top
+      border-top: 1px solid #cbd5e1;
+      text-align: center;
+    }
+
+    .pdf-footer-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #14284b;
+    }
+
+    .pdf-footer-icon {
+      width: 12px;
+      height: 13px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    .pdf-footer-slogan {
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #f26522;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 4px;
+      padding: 3px 8px;
+      display: inline-block;
+    }
+
+    @media (max-width: 680px) {
+      .header {
+        grid-template-columns: 84px 1fr;
+        align-items: center;
+        text-align: left;
+      }
+      .title-row, .meta-row {
+        justify-content: flex-start;
+      }
+      .client-box, .signatures-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="step-controls">
+      <button type="button" class="btn-nav" id="btnPrev">← Voltar</button>
+      <button type="button" class="btn-nav" id="btnNext">Próximo →</button>
+      <span id="stepIndicator" style="font-size: 12px; color: var(--muted); font-weight: 600;"></span>
+    </div>
+    <div class="step-controls">
+      <button type="button" class="btn-secondary" id="btnPdfOnly">Gerar PDF</button>
+      <button type="button" class="btn-whatsapp" id="btnShareWhatsApp">Enviar / WhatsApp + Drive</button>
+    </div>
+  </div>
+
+  <div class="os-sheet" id="osDocument">
+    <div class="header">
+      <div class="logo-box" aria-label="Símbolo SEGATE FP9">
+        <svg class="shield-svg" viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">
+          <path d="M56 10 L14 23 L20 75 C23 96 38 111 56 120 L56 97 L36 86 L34 69 L56 61 L56 44 L31 53 L28 35 L56 26 Z" fill="#14284b" />
+          <path d="M64 10 L106 23 L100 75 C97 96 82 111 64 120 L64 97 L84 86 L86 69 L64 61 L64 44 L89 53 L92 35 L64 26 Z" fill="#f26522" />
+        </svg>
+      </div>
+
+      <div class="header-right">
+        <div class="title-row">
+          <h1>ORDEM DE SERVIÇO</h1>
+          <div class="os-number-wrap">
+            <span>OS:</span>
+            <input type="text" id="osNumber" class="os-number-input" maxlength="4" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="meta-row">
+          <div class="tipo-group">
+            <label class="tipo-option"><input type="radio" name="tipoAtendimento" value="Preventivo" checked /><span>Preventivo</span></label>
+            <label class="tipo-option"><input type="radio" name="tipoAtendimento" value="Corretivo" /><span>Corretivo</span></label>
+          </div>
+          <div class="date-wrap">
+            <label for="dataOs">Data:</label>
+            <input type="date" id="dataOs" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="client-box">
+      <div class="field-group">
+        <label for="cliente">Cliente</label>
+        <input type="text" id="cliente" class="flow-field" data-auto-next="true" placeholder="Nome do cliente" />
+      </div>
+      <div class="field-group">
+        <label for="cidade">Cidade</label>
+        <input type="text" id="cidade" class="flow-field" data-auto-next="true" placeholder="Ex.: Taubaté" />
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">1. Defeito Reclamado</div>
+      <div class="section-body"><textarea id="defeito" class="flow-field" placeholder="Descreva o defeito relatado..."></textarea></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">2. Serviços Efetuados</div>
+      <div class="section-body"><textarea id="servicos" class="flow-field" placeholder="Descreva o que foi executado..."></textarea></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">3. Equipamentos</div>
+      <div class="section-body"><textarea id="equipamentos" class="flow-field" placeholder="Equipamentos trocados ou envolvidos no atendimento..."></textarea></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">4. Observação</div>
+      <div class="section-body"><textarea id="observacao" class="flow-field" placeholder="Observações adicionais..."></textarea></div>
+    </div>
+
+    <div class="agree-banner">Declaro estar de acordo com o serviço realizado conforme descrito acima</div>
+
+    <div class="signatures-grid">
+      <div class="sig-card">
+        <h3>Responsável no Local</h3>
+        <div class="field-group">
+          <label for="nomeResponsavel">Nome</label>
+          <input type="text" id="nomeResponsavel" class="flow-field" data-auto-next="true" placeholder="Nome de quem acompanhou" />
+        </div>
+        <div class="sig-pad-header">
+          <span style="font-size: 12px; font-weight: 700; color: var(--blue-dark);">Assinatura:</span>
+          <button type="button" class="btn-clear" onclick="clearCanvas('sigCliente')">Limpar</button>
+        </div>
+        <canvas id="sigCliente" class="sig-canvas"></canvas>
+      </div>
+
+      <div class="sig-card">
+        <h3>Técnico Responsável</h3>
+        <div class="tech-tabs" id="techTabs">
+          <button type="button" class="tech-tab active" data-tech="Samuel de Morais">Samuel de Morais</button>
+          <button type="button" class="tech-tab" data-tech="Reginaldo Rodrigo">Reginaldo Rodrigo</button>
+          <button type="button" class="tech-tab" data-tech="Paulo Henrique">Paulo Henrique</button>
+          <button type="button" class="tech-tab" data-tech="Ebertom">Ebertom</button>
+        </div>
+        <div class="field-group">
+          <label for="nomeTecnico">Nome</label>
+          <input type="text" id="nomeTecnico" value="Samuel de Morais" />
+        </div>
+        <div class="sig-pad-header">
+          <span style="font-size: 12px; font-weight: 700; color: var(--blue-dark);">Assinatura:</span>
+          <button type="button" class="btn-clear" onclick="clearCanvas('sigTecnico')">Limpar</button>
+        </div>
+        <canvas id="sigTecnico" class="sig-canvas"></canvas>
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <div class="doc-footer-main">
+        <span class="doc-footer-icon" aria-hidden="true">
+          <svg class="shield-svg" viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">
+            <path d="M56 10 L14 23 L20 75 C23 96 38 111 56 120 L56 97 L36 86 L34 69 L56 61 L56 44 L31 53 L28 35 L56 26 Z" fill="#14284b" />
+            <path d="M64 10 L106 23 L100 75 C97 96 82 111 64 120 L64 97 L84 86 L86 69 L64 61 L64 44 L89 53 L92 35 L64 26 Z" fill="#f26522" />
+          </svg>
+        </span>
+        <span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span>
+      </div>
+      <div class="doc-footer-slogan-wrap">
+        <span class="doc-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar" id="statusBar"></div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
+    const SHIELD_SVG_MARKUP = `<svg class="shield-svg" viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg"><path d="M56 10 L14 23 L20 75 C23 96 38 111 56 120 L56 97 L36 86 L34 69 L56 61 L56 44 L31 53 L28 35 L56 26 Z" fill="#14284b" /><path d="M64 10 L106 23 L100 75 C97 96 82 111 64 120 L64 97 L84 86 L86 69 L64 61 L64 44 L89 53 L92 35 L64 26 Z" fill="#f26522" /></svg>`;
+
+    function gerarNumeroOS() {
+      return String(Math.floor(Math.random() * 10000)).padStart(4, "0");
+    }
+
+    function definirDataHoje() {
+      const agora = new Date();
+      const ano = agora.getFullYear();
+      const mes = String(agora.getMonth() + 1).padStart(2, "0");
+      const dia = String(agora.getDate()).padStart(2, "0");
+      document.getElementById("dataOs").value = `${ano}-${mes}-${dia}`;
+    }
+
+    document.getElementById("osNumber").value = gerarNumeroOS();
+    definirDataHoje();
+
+    const flowFields = Array.from(document.querySelectorAll(".flow-field"));
+    let currentIndex = 0;
+    const stepIndicator = document.getElementById("stepIndicator");
+
+    function updateStepIndicator(idx) {
+      currentIndex = idx;
+      stepIndicator.textContent = `Campo ${idx + 1} de ${flowFields.length}`;
+    }
+
+    flowFields.forEach((el, index) => {
+      el.addEventListener("focus", () => updateStepIndicator(index));
+      if (el.dataset.autoNext === "true") {
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (flowFields[index + 1]) flowFields[index + 1].focus();
+          }
+        });
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      const nextIndex = Math.min(currentIndex + 1, flowFields.length - 1);
+      flowFields[nextIndex].focus();
+      flowFields[nextIndex].scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      const prevIndex = Math.max(currentIndex - 1, 0);
+      flowFields[prevIndex].focus();
+      flowFields[prevIndex].scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    updateStepIndicator(0);
+
+    const techTabs = document.querySelectorAll(".tech-tab");
+    const nomeTecnicoInput = document.getElementById("nomeTecnico");
+
+    techTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        techTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        nomeTecnicoInput.value = tab.dataset.tech;
+      });
+    });
+
+    const canvasContexts = {};
+
+    function initSignatureCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const snapshot = canvas.width > 0 ? canvas.toDataURL() : null;
+        canvas.width = Math.max(Math.floor(rect.width), 220);
+        canvas.height = Math.max(Math.floor(rect.height), 80);
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#14284b";
+        if (snapshot) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.src = snapshot;
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        drawing = false;
+      }
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      window.addEventListener("touchend", endDraw, { passive: false });
+
+      canvasContexts[canvasId] = { canvas, ctx };
+    }
+
+    function clearCanvas(canvasId) {
+      const item = canvasContexts[canvasId];
+      if (item) item.ctx.clearRect(0, 0, item.canvas.width, item.canvas.height);
+    }
+
+    initSignatureCanvas("sigCliente");
+    initSignatureCanvas("sigTecnico");
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function sanitizarParteNome(texto, fallback) {
+      const limpo = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+      return limpo || fallback;
+    }
+
+    function formatarDataBr(isoDate) {
+      if (!isoDate) {
+        const hoje = new Date();
+        return `${String(hoje.getDate()).padStart(2, "0")}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${hoje.getFullYear()}`;
+      }
+      const parts = isoDate.split("-");
+      return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : isoDate.replace(/[^0-9-]/g, "");
+    }
+
+    function getFileName() {
+      const clienteParte = sanitizarParteNome(document.getElementById("cliente").value, "Cliente");
+      const dataParte = sanitizarParteNome(formatarDataBr(document.getElementById("dataOs").value), "Data");
+      const osParte = sanitizarParteNome(document.getElementById("osNumber").value, "0000");
+      return `${clienteParte}_${dataParte}_${osParte}.pdf`;
+    }
+
+    function construirFolhaPdf() {
+      const osNum = (document.getElementById("osNumber").value || "").trim();
+      const tipo = document.querySelector('input[name="tipoAtendimento"]:checked')?.value || "Preventivo";
+      const dataBr = formatarDataBr(document.getElementById("dataOs").value).replace(/-/g, "/");
+      const cliente = document.getElementById("cliente").value || "";
+      const cidade = document.getElementById("cidade").value || "";
+      const defeito = document.getElementById("defeito").value || "";
+      const servicos = document.getElementById("servicos").value || "";
+      const equipamentos = document.getElementById("equipamentos").value || "";
+      const observacao = document.getElementById("observacao").value || "";
+      const nomeResp = document.getElementById("nomeResponsavel").value || "";
+      const nomeTec = document.getElementById("nomeTecnico").value || "";
+      const sigCliUrl = document.getElementById("sigCliente").toDataURL("image/png");
+      const sigTecUrl = document.getElementById("sigTecnico").toDataURL("image/png");
+
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "fixed";
+      wrapper.style.top = "0";
+      wrapper.style.left = "0";
+      wrapper.style.width = "720px";
+      wrapper.style.zIndex = "-1";
+      wrapper.style.opacity = "0.01";
+      wrapper.style.pointerEvents = "none";
+
+      wrapper.innerHTML = `<div class="pdf-capture-box"><div class="pdf-header"><div class="pdf-logo-only">${SHIELD_SVG_MARKUP}</div><div class="pdf-header-info"><div class="pdf-title-line"><h2>ORDEM DE SERVIÇO</h2><span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span></div><div class="pdf-meta-line"><span>Tipo: <strong>${escapeHtml(tipo)}</strong></span><span>Data: <strong>${escapeHtml(dataBr)}</strong></span></div></div></div><div class="pdf-info-grid"><div><div class="pdf-info-label">Cliente</div><div class="pdf-info-val">${escapeHtml(cliente)}</div></div><div><div class="pdf-info-label">Cidade</div><div class="pdf-info-val">${escapeHtml(cidade)}</div></div></div><div class="pdf-box"><div class="pdf-box-head">1. Defeito Reclamado</div><div class="pdf-box-body">${escapeHtml(defeito)}</div></div><div class="pdf-box"><div class="pdf-box-head">2. Serviços Efetuados</div><div class="pdf-box-body">${escapeHtml(servicos)}</div></div><div class="pdf-box"><div class="pdf-box-head">3. Equipamentos</div><div class="pdf-box-body">${escapeHtml(equipamentos)}</div></div><div class="pdf-box"><div class="pdf-box-head">4. Observação</div><div class="pdf-box-body">${escapeHtml(observacao)}</div></div><div class="pdf-agree">Declaro estar de acordo com o serviço realizado conforme descrito acima</div><div class="pdf-sigs"><div class="pdf-sig-card"><h4>Responsável no Local</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeResp)}</div><div class="pdf-sig-img-box"><img src="${sigCliUrl}" alt="Assinatura Responsável" /></div></div><div class="pdf-sig-card"><h4>Técnico Responsável</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeTec)}</div><div class="pdf-sig-img-box"><img src="${sigTecUrl}" alt="Assinatura Técnico" /></div></div></div><div class="pdf-footer"><div class="pdf-footer-main"><span class="pdf-footer-icon">${SHIELD_SVG_MARKUP}</span><span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span></div><div><span class="pdf-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span></div></div></div>`;
+      return wrapper;
+    }
+
+    async function gerarPdfBlob() {
+      if (typeof html2pdf === "undefined") throw new Error("Biblioteca html2pdf indisponível.");
+      const wrapper = construirFolhaPdf();
+      document.body.appendChild(wrapper);
+      const target = wrapper.firstElementChild;
+      await new Promise((r) => setTimeout(r, 140));
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const opt = {
+        margin: [5, 5, 5, 5],
+        filename: getFileName(),
+        image: { type: "jpeg", quality: isMobile ? 0.9 : 0.95 },
+        html2canvas: { scale: isMobile ? 1.5 : 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 740, scrollX: 0, scrollY: 0, logging: false },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+      };
+      try {
+        return await html2pdf().set(opt).from(target).outputPdf("blob");
+      } finally {
+        wrapper.remove();
+      }
+    }
+
+    async function enviarParaGoogleDrive(pdfBlob, fileName) {
+      if (!GOOGLE_SCRIPT_URL) return { skipped: true };
+      const base64Data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(pdfBlob);
+      });
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ fileName, mimeType: "application/pdf", base64: base64Data, osNumber: document.getElementById("osNumber").value, cliente: document.getElementById("cliente").value, cidade: document.getElementById("cidade").value, tecnico: document.getElementById("nomeTecnico").value })
+      });
+      return await response.json();
+    }
+
+    const statusBar = document.getElementById("statusBar");
+
+    document.getElementById("btnPdfOnly").addEventListener("click", async () => {
+      try {
+        statusBar.textContent = "Gerando PDF...";
+        const blob = await gerarPdfBlob();
+        const fileName = getFileName();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+        statusBar.textContent = `PDF gerado: ${fileName}`;
+      } catch (err) {
+        statusBar.textContent = `Erro ao gerar PDF: ${err.message || err}`;
+      }
+    });
+
+    document.getElementById("btnShareWhatsApp").addEventListener("click", async () => {
+      try {
+        statusBar.textContent = "Gerando PDF...";
+        const fileName = getFileName();
+        const blob = await gerarPdfBlob();
+        const file = new File([blob], fileName, { type: "application/pdf" });
+        if (GOOGLE_SCRIPT_URL) {
+          statusBar.textContent = "Enviando cópia para o Google Drive...";
+          await enviarParaGoogleDrive(blob, fileName);
+        }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          statusBar.textContent = "Abrindo opções de compartilhamento...";
+          await navigator.share({ title: fileName, text: `Ordem de Serviço ${document.getElementById("osNumber").value} - ${document.getElementById("cliente").value}`, files: [file] });
+          statusBar.textContent = `Pronto! ${fileName} compartilhado.`;
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
+          const msg = encodeURIComponent(`Segue a Ordem de Serviço ${document.getElementById("osNumber").value} (${document.getElementById("cliente").value}).`);
+          window.open(`https://wa.me/?text=${msg}`, "_blank");
+          statusBar.textContent = `${fileName} baixado e WhatsApp aberto para envio.`;
+        }
+      } catch (err) {
+        statusBar.textContent = `Falha ou cancelado: ${err.message || err}`;
+      }
+    });
+  </script>
+</body>
+</html>
