@@ -108,7 +108,7 @@
 
     .header {
       display: grid;
-      grid-template-columns: 108px 1fr;
+      grid-template-columns: 84px 1fr;
       gap: 12px;
       align-items: center;
       border-bottom: 2px solid var(--blue-dark);
@@ -117,36 +117,22 @@
     }
 
     .logo-box {
-      width: 108px;
+      width: 84px;
       height: 84px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 4px;
-      overflow: hidden;
+      padding: 6px;
     }
 
     .shield-svg {
-      width: 52px;
-      height: 54px;
+      width: 100%;
+      height: 100%;
       display: block;
-    }
-
-    .logo-brand {
-      font-size: 10px;
-      font-weight: 900;
-      color: var(--blue-dark);
-      line-height: 1.1;
-      margin-top: 2px;
-      letter-spacing: 0.2px;
-    }
-
-    .logo-brand span {
-      color: var(--orange-main);
+      overflow: visible;
     }
 
     .header-right {
@@ -438,43 +424,17 @@
       margin-bottom: 10px;
     }
 
-    .pdf-logo-card {
-      width: 112px;
+    .pdf-logo-only {
+      width: 76px;
+      height: 76px;
       flex-shrink: 0;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 5px;
+      border-radius: 8px;
+      padding: 6px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-    }
-
-    .pdf-logo-card .shield-svg {
-      width: 44px;
-      height: 46px;
-    }
-
-    .pdf-logo-title {
-      font-size: 9.5px;
-      font-weight: 900;
-      color: #14284b;
-      margin-top: 2px;
-      line-height: 1.1;
-    }
-
-    .pdf-logo-title span {
-      color: #f26522;
-    }
-
-    .pdf-logo-sub {
-      font-size: 6.2px;
-      font-weight: 700;
-      color: #475569;
-      margin-top: 2px;
-      line-height: 1.15;
     }
 
     .pdf-header-info {
@@ -637,24 +597,54 @@
     }
 
     .pdf-footer {
-      margin-top: 8px;
+      margin-top: 10px;
+      padding-top: 7px;
+      border-top: 1px solid #cbd5e1;
       text-align: center;
-      font-size: 10px;
-      font-weight: 600;
-      color: #475569;
+    }
+
+    .pdf-footer-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #14284b;
+    }
+
+    .pdf-footer-icon {
+      width: 12px;
+      height: 13px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    .pdf-footer-slogan {
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #f26522;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 4px;
+      padding: 3px 8px;
+      display: inline-block;
     }
 
     @media (max-width: 680px) {
       .header {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
+        grid-template-columns: 84px 1fr;
+        align-items: center;
+        text-align: left;
       }
       .title-row {
-        justify-content: center;
+        justify-content: flex-start;
       }
       .meta-row {
-        justify-content: center;
+        justify-content: flex-start;
       }
       .client-box,
       .signatures-grid {
@@ -683,18 +673,13 @@
 
   <div class="os-sheet" id="osDocument">
     <div class="header">
-      <div class="logo-box" aria-label="SEGATE FP9">
-        <svg class="shield-svg" viewBox="0 0 100 106" xmlns="http://www.w3.org/2000/svg">
-          <!-- Metade esquerda azul -->
-          <path d="M48 6 L10 18 L14 62 C16 80 31 93 48 100 Z" fill="#14284b" />
-          <path d="M44 26 L22 32 L24 46 L44 41 Z" fill="#ffffff" />
-          <path d="M44 49 L25 54 L28 69 L44 65 Z" fill="#ffffff" />
-          <!-- Metade direita laranja -->
-          <path d="M52 6 L90 18 L86 62 C84 80 69 93 52 100 Z" fill="#f26522" />
-          <path d="M56 26 L78 32 L76 46 L56 41 Z" fill="#ffffff" />
-          <path d="M56 49 L75 54 L72 72 L56 76 Z" fill="#ffffff" />
+      <div class="logo-box" aria-label="Símbolo SEGATE FP9">
+        <svg class="shield-svg" viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">
+          <!-- Escudo esquerdo azul-marinho -->
+          <path d="M56 10 L14 23 L20 75 C23 96 38 111 56 120 L56 97 L36 86 L34 69 L56 61 L56 44 L31 53 L28 35 L56 26 Z" fill="#14284b" />
+          <!-- Escudo direito laranja -->
+          <path d="M64 10 L106 23 L100 75 C97 96 82 111 64 120 L64 97 L84 86 L86 69 L64 61 L64 44 L89 53 L92 35 L64 26 Z" fill="#f26522" />
         </svg>
-        <div class="logo-brand">SEGATE <span>FP9</span></div>
       </div>
 
       <div class="header-right">
@@ -808,6 +793,13 @@
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
+
+    const SHIELD_SVG_MARKUP = `
+      <svg class="shield-svg" viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">
+        <path d="M56 10 L14 23 L20 75 C23 96 38 111 56 120 L56 97 L36 86 L34 69 L56 61 L56 44 L31 53 L28 35 L56 26 Z" fill="#14284b" />
+        <path d="M64 10 L106 23 L100 75 C97 96 82 111 64 120 L64 97 L84 86 L86 69 L64 61 L64 44 L89 53 L92 35 L64 26 Z" fill="#f26522" />
+      </svg>
+    `;
 
     // Gera somente 4 números aleatórios (0000 a 9999)
     function gerarNumeroOS() {
@@ -1025,17 +1017,8 @@
       wrapper.innerHTML = `
         <div class="pdf-capture-box">
           <div class="pdf-header">
-            <div class="pdf-logo-card">
-              <svg class="shield-svg" viewBox="0 0 100 106" xmlns="http://www.w3.org/2000/svg">
-                <path d="M48 6 L10 18 L14 62 C16 80 31 93 48 100 Z" fill="#14284b" />
-                <path d="M44 26 L22 32 L24 46 L44 41 Z" fill="#ffffff" />
-                <path d="M44 49 L25 54 L28 69 L44 65 Z" fill="#ffffff" />
-                <path d="M52 6 L90 18 L86 62 C84 80 69 93 52 100 Z" fill="#f26522" />
-                <path d="M56 26 L78 32 L76 46 L56 41 Z" fill="#ffffff" />
-                <path d="M56 49 L75 54 L72 72 L56 76 Z" fill="#ffffff" />
-              </svg>
-              <div class="pdf-logo-title">SEGATE <span>FP9</span></div>
-              <div class="pdf-logo-sub">Vigilância, Zeladoria e Segurança Eletrônica</div>
+            <div class="pdf-logo-only">
+              ${SHIELD_SVG_MARKUP}
             </div>
 
             <div class="pdf-header-info">
@@ -1104,7 +1087,13 @@
           </div>
 
           <div class="pdf-footer">
-            SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br
+            <div class="pdf-footer-main">
+              <span class="pdf-footer-icon">${SHIELD_SVG_MARKUP}</span>
+              <span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span>
+            </div>
+            <div>
+              <span class="pdf-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span>
+            </div>
           </div>
         </div>
       `;
@@ -1121,7 +1110,7 @@
       document.body.appendChild(wrapper);
       const target = wrapper.firstElementChild;
 
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 140));
 
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       const opt = {
