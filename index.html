@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ordem de Serviço - FP9 TECNIMA</title>
+  <title>Ordem de Serviço - SEGATE FP9</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --blue-dark: #143252;
-      --blue-mid: #1e40af;
+      --blue-dark: #14284b;
+      --blue-mid: #1e3a6e;
       --blue-soft: #eff6ff;
-      --orange-main: #ea580c;
+      --orange-main: #f26522;
       --orange-soft: #fff7ed;
       --bg: #eef2f6;
       --card: #ffffff;
@@ -21,7 +21,6 @@
     }
 
     * {
-      
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -31,18 +30,18 @@
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px 12px 92px;
+      padding: 14px 10px 92px;
       line-height: 1.35;
     }
 
     .toolbar {
       max-width: 820px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 4px solid var(--orange-main);
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -53,7 +52,7 @@
 
     .step-controls {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -61,9 +60,9 @@
     button {
       border: none;
       border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 0.06s ease, opacity 0.15s ease;
     }
@@ -92,11 +91,10 @@
       background: var(--orange-soft);
       color: var(--orange-main);
       border: 1px solid #fed7aa;
-      padding: 5px 10px;
+      padding: 4px 9px;
       font-size: 12px;
     }
 
-    /* Formulário interativo na tela */
     .os-sheet {
       max-width: 800px;
       margin: 0 auto;
@@ -104,58 +102,51 @@
       border: 1px solid var(--border);
       border-top: 5px solid var(--orange-main);
       border-radius: 10px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
     }
 
     .header {
       display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 14px;
+      grid-template-columns: 108px 1fr;
+      gap: 12px;
       align-items: center;
       border-bottom: 2px solid var(--blue-dark);
       padding-bottom: 12px;
       margin-bottom: 12px;
     }
 
-    .logo-badge {
-      width: 112px;
-      height: 82px;
-      background: var(--blue-dark);
-      border: 2px solid var(--orange-main);
+    .logo-box {
+      width: 108px;
+      height: 84px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 6px;
-      color: #ffffff;
+      padding: 4px;
+      overflow: hidden;
     }
 
-    .logo-badge .fp9 {
-      font-size: 22px;
+    .shield-svg {
+      width: 52px;
+      height: 54px;
+      display: block;
+    }
+
+    .logo-brand {
+      font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      line-height: 1;
-      color: #ffffff;
+      color: var(--blue-dark);
+      line-height: 1.1;
+      margin-top: 2px;
+      letter-spacing: 0.2px;
     }
 
-    .logo-badge .tecnima {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: #fb923c;
-      margin-top: 3px;
-      line-height: 1.1;
-    }
-
-    .logo-badge .sub {
-      font-size: 6.5px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-top: 3px;
-      line-height: 1.1;
+    .logo-brand span {
+      color: var(--orange-main);
     }
 
     .header-right {
@@ -173,9 +164,8 @@
     }
 
     h1 {
-      font-size: 23px;
+      font-size: 21px;
       font-weight: 900;
-      letter-spacing: 0.4px;
       color: var(--blue-dark);
     }
 
@@ -185,7 +175,7 @@
       gap: 6px;
       font-weight: 800;
       color: var(--orange-main);
-      font-size: 14px;
+      font-size: 13.5px;
       background: var(--orange-soft);
       padding: 4px 8px;
       border-radius: 6px;
@@ -195,11 +185,12 @@
     .os-number-input {
       border: 1px solid #fdba74;
       border-radius: 5px;
-      padding: 4px 7px;
+      padding: 4px 6px;
       font-weight: 800;
       color: var(--orange-main);
-      width: 165px;
-      font-size: 13px;
+      width: 78px;
+      text-align: center;
+      font-size: 14px;
       background: #ffffff;
     }
 
@@ -296,7 +287,7 @@
     textarea:focus {
       outline: none;
       border-color: var(--orange-main);
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+      box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.15);
     }
 
     .section-card {
@@ -426,76 +417,64 @@
       min-height: 20px;
     }
 
-    /* Documento limpo de 2 páginas verticais para PDF */
-    .pdf-print-root {
-      position: fixed;
-      left: -10000px;
-      top: 0;
-      width: 740px;
+    /* Folha limpa A4 otimizada para captura em celular */
+    .pdf-capture-box {
+      width: 720px;
       background: #ffffff;
       color: #0f172a;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    }
-
-    .pdf-page {
-      width: 740px;
-      padding: 14px 16px;
-      background: #ffffff;
+      padding: 14px;
       border: 1px solid #cbd5e1;
-      border-top: 5px solid #ea580c;
+      border-top: 5px solid #f26522;
       border-radius: 6px;
-    }
-
-    .pdf-page-break {
-      page-break-before: always;
-      break-before: page;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
 
     .pdf-header {
       display: flex;
       align-items: center;
       gap: 12px;
-      border-bottom: 2px solid #143252;
+      border-bottom: 2px solid #14284b;
       padding-bottom: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .pdf-logo {
-      width: 96px;
-      height: 70px;
+    .pdf-logo-card {
+      width: 112px;
       flex-shrink: 0;
-      background: #143252;
-      border: 2px solid #ea580c;
-      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
       text-align: center;
-      padding: 4px;
     }
 
-    .pdf-logo .fp9 {
-      font-size: 19px;
+    .pdf-logo-card .shield-svg {
+      width: 44px;
+      height: 46px;
+    }
+
+    .pdf-logo-title {
+      font-size: 9.5px;
       font-weight: 900;
-      line-height: 1;
-      color: #ffffff;
-    }
-
-    .pdf-logo .tecnima {
-      font-size: 10px;
-      font-weight: 800;
-      color: #fb923c;
+      color: #14284b;
       margin-top: 2px;
       line-height: 1.1;
     }
 
-    .pdf-logo .sub {
-      font-size: 6px;
-      color: #cbd5e1;
+    .pdf-logo-title span {
+      color: #f26522;
+    }
+
+    .pdf-logo-sub {
+      font-size: 6.2px;
+      font-weight: 700;
+      color: #475569;
       margin-top: 2px;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .pdf-header-info {
@@ -511,14 +490,14 @@
     }
 
     .pdf-title-line h2 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
-      color: #143252;
+      color: #14284b;
     }
 
     .pdf-os-badge {
       background: #fff7ed;
-      color: #ea580c;
+      color: #f26522;
       border: 1px solid #fdba74;
       font-weight: 800;
       font-size: 12.5px;
@@ -533,10 +512,10 @@
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12.5px;
+      padding: 5px 10px;
+      font-size: 12px;
       font-weight: 700;
-      color: #143252;
+      color: #14284b;
     }
 
     .pdf-info-grid {
@@ -545,57 +524,55 @@
       gap: 10px;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      border-left: 4px solid #143252;
+      border-left: 4px solid #14284b;
       border-radius: 6px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
     }
 
     .pdf-info-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      color: #1e40af;
+      color: #1e3a6e;
       text-transform: uppercase;
-      margin-bottom: 2px;
     }
 
     .pdf-info-val {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #0f172a;
       word-break: break-word;
     }
 
     .pdf-box {
-      border: 1px solid #143252;
+      border: 1px solid #14284b;
       border-radius: 6px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: #ffffff;
     }
 
     .pdf-box-head {
-      background: linear-gradient(90deg, #143252 0%, #1e40af 82%, #ea580c 100%);
+      background: linear-gradient(90deg, #14284b 0%, #1e3a6e 82%, #f26522 100%);
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
     }
 
     .pdf-box-body {
-      min-height: 155px;
-      padding: 8px 10px;
-      font-size: 13px;
-      line-height: 24px;
+      min-height: 76px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      line-height: 22px;
       color: #0f172a;
       white-space: pre-wrap;
       word-break: break-word;
       background: repeating-linear-gradient(
         to bottom,
         #ffffff 0px,
-        #ffffff 23px,
-        #e2e8f0 24px
+        #ffffff 21px,
+        #e2e8f0 22px
       );
     }
 
@@ -603,51 +580,50 @@
       text-align: center;
       font-style: italic;
       font-weight: 700;
-      font-size: 12.5px;
-      color: #143252;
+      font-size: 12px;
+      color: #14284b;
       background: #fff7ed;
       border: 1px solid #fed7aa;
-      border-left: 4px solid #ea580c;
+      border-left: 4px solid #f26522;
       border-radius: 6px;
-      padding: 7px 10px;
-      margin-bottom: 14px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
     }
 
     .pdf-sigs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .pdf-sig-card {
       border: 1px solid #cbd5e1;
-      border-top: 3px solid #143252;
+      border-top: 3px solid #14284b;
       border-radius: 6px;
-      padding: 10px;
+      padding: 8px;
       background: #f8fafc;
     }
 
     .pdf-sig-card h4 {
-      font-size: 13px;
-      color: #143252;
-      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: #14284b;
+      margin-bottom: 4px;
       border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 3px;
+      padding-bottom: 2px;
     }
 
     .pdf-sig-name {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 8px;
-      min-height: 18px;
+      margin-bottom: 6px;
     }
 
     .pdf-sig-img-box {
       border: 1px dashed #94a3b8;
       border-radius: 5px;
       background: #ffffff;
-      height: 115px;
+      height: 90px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -658,6 +634,14 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+    }
+
+    .pdf-footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
     }
 
     @media (max-width: 680px) {
@@ -677,7 +661,7 @@
         grid-template-columns: 1fr;
       }
       h1 {
-        font-size: 21px;
+        font-size: 19px;
       }
     }
   </style>
@@ -699,10 +683,18 @@
 
   <div class="os-sheet" id="osDocument">
     <div class="header">
-      <div class="logo-badge" aria-label="FP9 TECNIMA">
-        <span class="fp9">FP9</span>
-        <span class="tecnima">TECNIMA</span>
-        <span class="sub">CLÍNICA QUALIDADE EM INDÚSTRIA</span>
+      <div class="logo-box" aria-label="SEGATE FP9">
+        <svg class="shield-svg" viewBox="0 0 100 106" xmlns="http://www.w3.org/2000/svg">
+          <!-- Metade esquerda azul -->
+          <path d="M48 6 L10 18 L14 62 C16 80 31 93 48 100 Z" fill="#14284b" />
+          <path d="M44 26 L22 32 L24 46 L44 41 Z" fill="#ffffff" />
+          <path d="M44 49 L25 54 L28 69 L44 65 Z" fill="#ffffff" />
+          <!-- Metade direita laranja -->
+          <path d="M52 6 L90 18 L86 62 C84 80 69 93 52 100 Z" fill="#f26522" />
+          <path d="M56 26 L78 32 L76 46 L56 41 Z" fill="#ffffff" />
+          <path d="M56 49 L75 54 L72 72 L56 76 Z" fill="#ffffff" />
+        </svg>
+        <div class="logo-brand">SEGATE <span>FP9</span></div>
       </div>
 
       <div class="header-right">
@@ -710,7 +702,7 @@
           <h1>ORDEM DE SERVIÇO</h1>
           <div class="os-number-wrap">
             <span>OS:</span>
-            <input type="text" id="osNumber" class="os-number-input" aria-label="Número da Ordem de Serviço" />
+            <input type="text" id="osNumber" class="os-number-input" maxlength="4" inputmode="numeric" aria-label="Número da Ordem de Serviço" />
           </div>
         </div>
 
@@ -817,13 +809,10 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
 
+    // Gera somente 4 números aleatórios (0000 a 9999)
     function gerarNumeroOS() {
-      const agora = new Date();
-      const ano = agora.getFullYear();
-      const mes = String(agora.getMonth() + 1).padStart(2, "0");
-      const dia = String(agora.getDate()).padStart(2, "0");
-      const aleatorio = Math.floor(1000 + Math.random() * 9000);
-      return `OS-${ano}${mes}${dia}-${aleatorio}`;
+      const aleatorio = Math.floor(Math.random() * 10000);
+      return String(aleatorio).padStart(4, "0");
     }
 
     function definirDataHoje() {
@@ -837,7 +826,6 @@
     document.getElementById("osNumber").value = gerarNumeroOS();
     definirDataHoje();
 
-    // Navegação sequencial entre campos (Voltar / Próximo + Enter nos campos curtos)
     const flowFields = Array.from(document.querySelectorAll(".flow-field"));
     let currentIndex = 0;
     const stepIndicator = document.getElementById("stepIndicator");
@@ -874,7 +862,6 @@
 
     updateStepIndicator(0);
 
-    // Seleção rápida dos 4 técnicos
     const techTabs = document.querySelectorAll(".tech-tab");
     const nomeTecnicoInput = document.getElementById("nomeTecnico");
 
@@ -886,7 +873,6 @@
       });
     });
 
-    // Canvas de assinatura (mouse + toque)
     const canvasContexts = {};
 
     function initSignatureCanvas(canvasId) {
@@ -896,12 +882,12 @@
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const snapshot = canvas.width > 0 ? canvas.toDataURL() : null;
-        canvas.width = Math.max(rect.width, 220);
-        canvas.height = Math.max(rect.height, 80);
+        canvas.width = Math.max(Math.floor(rect.width), 220);
+        canvas.height = Math.max(Math.floor(rect.height), 80);
         ctx.lineWidth = 2.5;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = "#143252";
+        ctx.strokeStyle = "#14284b";
         if (snapshot) {
           const img = new Image();
           img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -975,23 +961,46 @@
         .replace(/"/g, "&quot;");
     }
 
-    function formatarDataBr(isoDate) {
-      if (!isoDate) return "";
-      const parts = isoDate.split("-");
-      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
-      return isoDate;
+    function sanitizarParteNome(texto, fallback) {
+      const limpo = String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .replace(/[^a-zA-Z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+      return limpo || fallback;
     }
 
+    function formatarDataBr(isoDate) {
+      if (!isoDate) {
+        const hoje = new Date();
+        const d = String(hoje.getDate()).padStart(2, "0");
+        const m = String(hoje.getMonth() + 1).padStart(2, "0");
+        const a = hoje.getFullYear();
+        return `${d}-${m}-${a}`;
+      }
+      const parts = isoDate.split("-");
+      if (parts.length === 3) return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      return isoDate.replace(/[^0-9-]/g, "");
+    }
+
+    // Nome do PDF: Cliente + Data do dia + 4 números aleatórios da OS
     function getFileName() {
-      const num = (document.getElementById("osNumber").value || "OS").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
-      const cli = (document.getElementById("cliente").value || "Cliente").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
-      return `${num}_${cli}.pdf`;
+      const clienteRaw = document.getElementById("cliente").value;
+      const dataBr = formatarDataBr(document.getElementById("dataOs").value);
+      const osRaw = document.getElementById("osNumber").value;
+
+      const clienteParte = sanitizarParteNome(clienteRaw, "Cliente");
+      const dataParte = sanitizarParteNome(dataBr, "Data");
+      const osParte = sanitizarParteNome(osRaw, "0000");
+
+      return `${clienteParte}_${dataParte}_${osParte}.pdf`;
     }
 
     function construirFolhaPdf() {
-      const osNum = document.getElementById("osNumber").value || "";
+      const osNum = (document.getElementById("osNumber").value || "").trim();
       const tipo = document.querySelector('input[name="tipoAtendimento"]:checked')?.value || "Preventivo";
-      const dataBr = formatarDataBr(document.getElementById("dataOs").value);
+      const dataBr = formatarDataBr(document.getElementById("dataOs").value).replace(/-/g, "/");
       const cliente = document.getElementById("cliente").value || "";
       const cidade = document.getElementById("cidade").value || "";
       const defeito = document.getElementById("defeito").value || "";
@@ -1004,26 +1013,39 @@
       const sigCliUrl = document.getElementById("sigCliente").toDataURL("image/png");
       const sigTecUrl = document.getElementById("sigTecnico").toDataURL("image/png");
 
-      const root = document.createElement("div");
-      root.className = "pdf-print-root";
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "fixed";
+      wrapper.style.top = "0";
+      wrapper.style.left = "0";
+      wrapper.style.width = "720px";
+      wrapper.style.zIndex = "-1";
+      wrapper.style.opacity = "0.01";
+      wrapper.style.pointerEvents = "none";
 
-      root.innerHTML = `
-        <div class="pdf-page">
+      wrapper.innerHTML = `
+        <div class="pdf-capture-box">
           <div class="pdf-header">
-            <div class="pdf-logo">
-              <span class="fp9">FP9</span>
-              <span class="tecnima">TECNIMA</span>
-              <span class="sub">CLÍNICA QUALIDADE EM INDÚSTRIA</span>
+            <div class="pdf-logo-card">
+              <svg class="shield-svg" viewBox="0 0 100 106" xmlns="http://www.w3.org/2000/svg">
+                <path d="M48 6 L10 18 L14 62 C16 80 31 93 48 100 Z" fill="#14284b" />
+                <path d="M44 26 L22 32 L24 46 L44 41 Z" fill="#ffffff" />
+                <path d="M44 49 L25 54 L28 69 L44 65 Z" fill="#ffffff" />
+                <path d="M52 6 L90 18 L86 62 C84 80 69 93 52 100 Z" fill="#f26522" />
+                <path d="M56 26 L78 32 L76 46 L56 41 Z" fill="#ffffff" />
+                <path d="M56 49 L75 54 L72 72 L56 76 Z" fill="#ffffff" />
+              </svg>
+              <div class="pdf-logo-title">SEGATE <span>FP9</span></div>
+              <div class="pdf-logo-sub">Vigilância, Zeladoria e Segurança Eletrônica</div>
             </div>
+
             <div class="pdf-header-info">
               <div class="pdf-title-line">
                 <h2>ORDEM DE SERVIÇO</h2>
                 <span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span>
               </div>
               <div class="pdf-meta-line">
-                <span>Atendimento: <strong>${escapeHtml(tipo)}</strong></span>
+                <span>Tipo: <strong>${escapeHtml(tipo)}</strong></span>
                 <span>Data: <strong>${escapeHtml(dataBr)}</strong></span>
-                <span>Página 1/2</span>
               </div>
             </div>
           </div>
@@ -1047,26 +1069,6 @@
           <div class="pdf-box">
             <div class="pdf-box-head">2. Serviços Efetuados</div>
             <div class="pdf-box-body">${escapeHtml(servicos)}</div>
-          </div>
-        </div>
-
-        <div class="pdf-page pdf-page-break">
-          <div class="pdf-header">
-            <div class="pdf-logo">
-              <span class="fp9">FP9</span>
-              <span class="tecnima">TECNIMA</span>
-              <span class="sub">CLÍNICA QUALIDADE EM INDÚSTRIA</span>
-            </div>
-            <div class="pdf-header-info">
-              <div class="pdf-title-line">
-                <h2>ORDEM DE SERVIÇO — CONTINUAÇÃO</h2>
-                <span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span>
-              </div>
-              <div class="pdf-meta-line">
-                <span>Cliente: <strong>${escapeHtml(cliente)}</strong></span>
-                <span>Página 2/2</span>
-              </div>
-            </div>
           </div>
 
           <div class="pdf-box">
@@ -1100,35 +1102,48 @@
               </div>
             </div>
           </div>
+
+          <div class="pdf-footer">
+            SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br
+          </div>
         </div>
       `;
 
-      return root;
+      return wrapper;
     }
 
     async function gerarPdfBlob() {
-      const printRoot = construirFolhaPdf();
-      document.body.appendChild(printRoot);
+      if (typeof html2pdf === "undefined") {
+        throw new Error("Biblioteca html2pdf indisponível.");
+      }
 
+      const wrapper = construirFolhaPdf();
+      document.body.appendChild(wrapper);
+      const target = wrapper.firstElementChild;
+
+      await new Promise((r) => setTimeout(r, 120));
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       const opt = {
-        margin: [6, 6, 6, 6],
+        margin: [5, 5, 5, 5],
         filename: getFileName(),
-        image: { type: "jpeg", quality: 0.96 },
+        image: { type: "jpeg", quality: isMobile ? 0.9 : 0.95 },
         html2canvas: {
-          scale: 2,
+          scale: isMobile ? 1.5 : 2,
           useCORS: true,
-          width: 740,
-          windowWidth: 780,
+          backgroundColor: "#ffffff",
+          windowWidth: 740,
           scrollX: 0,
-          scrollY: 0
+          scrollY: 0,
+          logging: false
         },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
       };
 
       try {
-        return await html2pdf().set(opt).from(printRoot).outputPdf("blob");
+        return await html2pdf().set(opt).from(target).outputPdf("blob");
       } finally {
-        printRoot.remove();
+        wrapper.remove();
       }
     }
 
@@ -1165,17 +1180,20 @@
 
     document.getElementById("btnPdfOnly").addEventListener("click", async () => {
       try {
-        statusBar.textContent = "Gerando PDF em 2 páginas...";
+        statusBar.textContent = "Gerando PDF...";
         const blob = await gerarPdfBlob();
+        const fileName = getFileName();
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = getFileName();
+        a.download = fileName;
+        document.body.appendChild(a);
         a.click();
-        URL.revokeObjectURL(url);
-        statusBar.textContent = `PDF gerado: ${getFileName()}`;
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+        statusBar.textContent = `PDF gerado: ${fileName}`;
       } catch (err) {
-        statusBar.textContent = "Erro ao gerar PDF.";
+        statusBar.textContent = `Erro ao gerar PDF: ${err.message || err}`;
       }
     });
 
@@ -1198,21 +1216,24 @@
             text: `Ordem de Serviço ${document.getElementById("osNumber").value} - ${document.getElementById("cliente").value}`,
             files: [file]
           });
-          statusBar.textContent = "Pronto! PDF compartilhado.";
+          statusBar.textContent = `Pronto! ${fileName} compartilhado.`;
         } else {
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
           a.download = fileName;
+          document.body.appendChild(a);
           a.click();
-          URL.revokeObjectURL(url);
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
           const msg = encodeURIComponent(`Segue a Ordem de Serviço ${document.getElementById("osNumber").value} (${document.getElementById("cliente").value}).`);
           window.open(`https://wa.me/?text=${msg}`, "_blank");
-          statusBar.textContent = "PDF baixado e WhatsApp aberto para envio.";
+          statusBar.textContent = `${fileName} baixado e WhatsApp aberto para envio.`;
         }
       } catch (err) {
-        statusBar.textContent = "Ação cancelada ou falha ao compartilhar.";
+        statusBar.textContent = `Falha ou cancelado: ${err.message || err}`;
       }
     });
   </script>
 </body>
+</html>
