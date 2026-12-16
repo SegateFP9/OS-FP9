@@ -678,7 +678,7 @@
   <div class="os-sheet" id="osDocument">
     <div class="header">
       <div class="logo-box" aria-label="Símbolo SEGATE FP9">
-        <img class="shield-img-top js-shield-img" alt="Símbolo SEGATE FP9" />
+        <img class="shield-img-top js-shield-img" src="./IMG_0617.png" alt="Símbolo SEGATE FP9" />
       </div>
 
       <div class="header-right">
@@ -771,7 +771,7 @@
 
     <div class="doc-footer">
       <div class="doc-footer-main">
-        <img class="shield-img-footer js-shield-img" alt="" />
+        <img class="shield-img-footer js-shield-img" src="./IMG_0617.png" alt="" />
         <span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span>
       </div>
       <div class="doc-footer-slogan-wrap">
@@ -783,80 +783,8 @@
   <div class="status-bar" id="statusBar"></div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "./IMG_0617.png";
-
-    // Renderiza fielmente o símbolo do escudo enviado em 0D2F0B91-6E00-4241-96BF-61611F8C668A.png
-    function criarDataUrlEscudo() {
-      const c = document.createElement("canvas");
-      c.width = 300;
-      c.height = 310;
-      const ctx = c.getContext("2d");
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      // Metade esquerda azul-marinho (#14284b): barra superior, recorte em S, e base inclinada
-      ctx.fillStyle = "#14284b";
-      ctx.beginPath();
-      ctx.moveTo(143, 28);
-      ctx.lineTo(52, 54);
-      ctx.lineTo(54, 72);
-      ctx.quadraticCurveTo(64, 78, 60, 88);
-      ctx.lineTo(66, 152);
-      ctx.lineTo(143, 134);
-      ctx.lineTo(143, 108);
-      ctx.lineTo(88, 122);
-      ctx.lineTo(84, 86);
-      ctx.lineTo(143, 68);
-      ctx.closePath();
-      ctx.fill();
-
-      // Parte inferior esquerda azul-marinho separada pelo corte diagonal
-      ctx.beginPath();
-      ctx.moveTo(68, 168);
-      ctx.lineTo(74, 198);
-      ctx.quadraticCurveTo(84, 244, 143, 276);
-      ctx.lineTo(143, 232);
-      ctx.quadraticCurveTo(104, 212, 98, 178);
-      ctx.lineTo(143, 164);
-      ctx.lineTo(143, 146);
-      ctx.closePath();
-      ctx.fill();
-
-      // Metade direita laranja (#f26522): barra superior e recorte espelhado
-      ctx.fillStyle = "#f26522";
-      ctx.beginPath();
-      ctx.moveTo(157, 28);
-      ctx.lineTo(248, 54);
-      ctx.lineTo(246, 72);
-      ctx.quadraticCurveTo(236, 78, 240, 88);
-      ctx.lineTo(234, 152);
-      ctx.lineTo(157, 134);
-      ctx.lineTo(157, 108);
-      ctx.lineTo(212, 122);
-      ctx.lineTo(216, 86);
-      ctx.lineTo(157, 68);
-      ctx.closePath();
-      ctx.fill();
-
-      // Parte inferior direita laranja separada pelo corte diagonal
-      ctx.beginPath();
-      ctx.moveTo(232, 168);
-      ctx.lineTo(226, 198);
-      ctx.quadraticCurveTo(216, 244, 157, 276);
-      ctx.lineTo(157, 232);
-      ctx.quadraticCurveTo(196, 212, 202, 178);
-      ctx.lineTo(157, 164);
-      ctx.lineTo(157, 146);
-      ctx.closePath();
-      ctx.fill();
-
-      return c.toDataURL("image/png");
-    }
-
-    const SHIELD_DATA_URL = criarDataUrlEscudo();
-
-    document.querySelectorAll(".js-shield-img").forEach((img) => {
-      img.src = SHIELD_DATA_URL;
-    });
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
+    const SHIELD_SRC = "./IMG_0617.png";
 
     function gerarNumeroOS() {
       return String(Math.floor(Math.random() * 10000)).padStart(4, "0");
@@ -1017,6 +945,20 @@
       return `${clienteParte}_${dataParte}_${osParte}.pdf`;
     }
 
+    function aguardarImagens(container) {
+      const imgs = Array.from(container.querySelectorAll("img"));
+      return Promise.all(
+        imgs.map((img) => {
+          if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+          return new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+            setTimeout(resolve, 1500);
+          });
+        })
+      );
+    }
+
     function construirFolhaPdf() {
       const osNum = (document.getElementById("osNumber").value || "").trim();
       const tipo = document.querySelector('input[name="tipoAtendimento"]:checked')?.value || "Preventivo";
@@ -1041,7 +983,7 @@
       wrapper.style.opacity = "0.01";
       wrapper.style.pointerEvents = "none";
 
-      wrapper.innerHTML = `<div class="pdf-capture-box"><div class="pdf-header"><div class="pdf-logo-only"><img src="${SHIELD_DATA_URL}" alt="Símbolo SEGATE FP9" style="width:100%;height:100%;object-fit:contain;display:block;" /></div><div class="pdf-header-info"><div class="pdf-title-line"><h2>ORDEM DE SERVIÇO</h2><span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span></div><div class="pdf-meta-line"><span>Tipo: <strong>${escapeHtml(tipo)}</strong></span><span>Data: <strong>${escapeHtml(dataBr)}</strong></span></div></div></div><div class="pdf-info-grid"><div><div class="pdf-info-label">Cliente</div><div class="pdf-info-val">${escapeHtml(cliente)}</div></div><div><div class="pdf-info-label">Cidade</div><div class="pdf-info-val">${escapeHtml(cidade)}</div></div></div><div class="pdf-box"><div class="pdf-box-head">1. Defeito Reclamado</div><div class="pdf-box-body">${escapeHtml(defeito)}</div></div><div class="pdf-box"><div class="pdf-box-head">2. Serviços Efetuados</div><div class="pdf-box-body">${escapeHtml(servicos)}</div></div><div class="pdf-box"><div class="pdf-box-head">3. Equipamentos</div><div class="pdf-box-body">${escapeHtml(equipamentos)}</div></div><div class="pdf-box"><div class="pdf-box-head">4. Observação</div><div class="pdf-box-body">${escapeHtml(observacao)}</div></div><div class="pdf-agree">Declaro estar de acordo com o serviço realizado conforme descrito acima</div><div class="pdf-sigs"><div class="pdf-sig-card"><h4>Responsável no Local</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeResp)}</div><div class="pdf-sig-img-box"><img src="${sigCliUrl}" alt="Assinatura Responsável" /></div></div><div class="pdf-sig-card"><h4>Técnico Responsável</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeTec)}</div><div class="pdf-sig-img-box"><img src="${sigTecUrl}" alt="Assinatura Técnico" /></div></div></div><div class="pdf-footer"><div class="pdf-footer-main"><img src="${SHIELD_DATA_URL}" alt="" style="width:13px;height:14px;object-fit:contain;display:inline-block;vertical-align:middle;" /><span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span></div><div><span class="pdf-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span></div></div></div>`;
+      wrapper.innerHTML = `<div class="pdf-capture-box"><div class="pdf-header"><div class="pdf-logo-only"><img src="${SHIELD_SRC}" alt="Símbolo SEGATE FP9" style="width:100%;height:100%;object-fit:contain;display:block;" /></div><div class="pdf-header-info"><div class="pdf-title-line"><h2>ORDEM DE SERVIÇO</h2><span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span></div><div class="pdf-meta-line"><span>Tipo: <strong>${escapeHtml(tipo)}</strong></span><span>Data: <strong>${escapeHtml(dataBr)}</strong></span></div></div></div><div class="pdf-info-grid"><div><div class="pdf-info-label">Cliente</div><div class="pdf-info-val">${escapeHtml(cliente)}</div></div><div><div class="pdf-info-label">Cidade</div><div class="pdf-info-val">${escapeHtml(cidade)}</div></div></div><div class="pdf-box"><div class="pdf-box-head">1. Defeito Reclamado</div><div class="pdf-box-body">${escapeHtml(defeito)}</div></div><div class="pdf-box"><div class="pdf-box-head">2. Serviços Efetuados</div><div class="pdf-box-body">${escapeHtml(servicos)}</div></div><div class="pdf-box"><div class="pdf-box-head">3. Equipamentos</div><div class="pdf-box-body">${escapeHtml(equipamentos)}</div></div><div class="pdf-box"><div class="pdf-box-head">4. Observação</div><div class="pdf-box-body">${escapeHtml(observacao)}</div></div><div class="pdf-agree">Declaro estar de acordo com o serviço realizado conforme descrito acima</div><div class="pdf-sigs"><div class="pdf-sig-card"><h4>Responsável no Local</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeResp)}</div><div class="pdf-sig-img-box"><img src="${sigCliUrl}" alt="Assinatura Responsável" /></div></div><div class="pdf-sig-card"><h4>Técnico Responsável</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeTec)}</div><div class="pdf-sig-img-box"><img src="${sigTecUrl}" alt="Assinatura Técnico" /></div></div></div><div class="pdf-footer"><div class="pdf-footer-main"><img src="${SHIELD_SRC}" alt="" style="width:13px;height:14px;object-fit:contain;display:inline-block;vertical-align:middle;" /><span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span></div><div><span class="pdf-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span></div></div></div>`;
       return wrapper;
     }
 
@@ -1050,13 +992,13 @@
       const wrapper = construirFolhaPdf();
       document.body.appendChild(wrapper);
       const target = wrapper.firstElementChild;
-      await new Promise((r) => setTimeout(r, 150));
+      await aguardarImagens(target);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       const opt = {
         margin: [5, 5, 5, 5],
         filename: getFileName(),
         image: { type: "jpeg", quality: isMobile ? 0.9 : 0.95 },
-        html2canvas: { scale: isMobile ? 1.5 : 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 740, scrollX: 0, scrollY: 0, logging: false },
+        html2canvas: { scale: isMobile ? 1.5 : 2, useCORS: true, allowTaint: true, backgroundColor: "#ffffff", windowWidth: 740, scrollX: 0, scrollY: 0, logging: false },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
       };
       try {
