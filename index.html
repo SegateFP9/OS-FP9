@@ -365,6 +365,13 @@
       align-items: center;
       margin-top: 6px;
       margin-bottom: 4px;
+      gap: 6px;
+    }
+
+    .sig-btn-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
     canvas.sig-canvas {
@@ -375,6 +382,73 @@
       background: #fff;
       touch-action: none;
       display: block;
+    }
+
+    .sig-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+    }
+
+    .sig-modal-backdrop.active {
+      display: flex;
+    }
+
+    .sig-modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      border-top: 4px solid var(--orange-main);
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sig-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sig-modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .sig-modal-canvas-wrap {
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+    }
+
+    #sigModalCanvas {
+      width: 100%;
+      height: 100%;
+      border: 2px dashed #64748b;
+      border-radius: 8px;
+      background: #ffffff;
+      touch-action: none;
+      display: block;
+    }
+
+    .sig-modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn-confirm-sig {
+      background: #16a34a;
+      color: #ffffff;
     }
 
     .doc-footer {
@@ -744,7 +818,10 @@
         </div>
         <div class="sig-pad-header">
           <span style="font-size: 12px; font-weight: 700; color: var(--blue-dark);">Assinatura:</span>
-          <button type="button" class="btn-clear" onclick="clearCanvas('sigCliente')">Limpar</button>
+          <div class="sig-btn-group">
+            <button type="button" class="btn-clear" onclick="openFullSignature('sigCliente', 'Assinatura - Responsável no Local')">Tela cheia</button>
+            <button type="button" class="btn-clear" onclick="clearCanvas('sigCliente')">Limpar</button>
+          </div>
         </div>
         <canvas id="sigCliente" class="sig-canvas"></canvas>
       </div>
@@ -763,7 +840,10 @@
         </div>
         <div class="sig-pad-header">
           <span style="font-size: 12px; font-weight: 700; color: var(--blue-dark);">Assinatura:</span>
-          <button type="button" class="btn-clear" onclick="clearCanvas('sigTecnico')">Limpar</button>
+          <div class="sig-btn-group">
+            <button type="button" class="btn-clear" onclick="openFullSignature('sigTecnico', 'Assinatura - Técnico Responsável')">Tela cheia</button>
+            <button type="button" class="btn-clear" onclick="clearCanvas('sigTecnico')">Limpar</button>
+          </div>
         </div>
         <canvas id="sigTecnico" class="sig-canvas"></canvas>
       </div>
@@ -781,6 +861,22 @@
   </div>
 
   <div class="status-bar" id="statusBar"></div>
+
+  <div class="sig-modal-backdrop" id="sigModal">
+    <div class="sig-modal-card">
+      <div class="sig-modal-top">
+        <span class="sig-modal-title" id="sigModalTitle">Assinatura</span>
+        <button type="button" class="btn-clear" onclick="clearModalCanvas()">Limpar</button>
+      </div>
+      <div class="sig-modal-canvas-wrap">
+        <canvas id="sigModalCanvas"></canvas>
+      </div>
+      <div class="sig-modal-actions">
+        <button type="button" class="btn-nav" onclick="closeFullSignature()">Cancelar</button>
+        <button type="button" class="btn-confirm-sig" onclick="saveFullSignature()">Concluir assinatura</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
@@ -919,6 +1015,128 @@
 
     initSignatureCanvas("sigCliente");
     initSignatureCanvas("sigTecnico");
+
+    let activeTargetCanvasId = null;
+    const sigModal = document.getElementById("sigModal");
+    const sigModalCanvas = document.getElementById("sigModalCanvas");
+    const sigModalCtx = sigModalCanvas.getContext("2d");
+    let modalDrawing = false;
+
+    function styleModalContext() {
+      sigModalCtx.lineWidth = 3.2;
+      sigModalCtx.lineCap = "round";
+      sigModalCtx.lineJoin = "round";
+      sigModalCtx.strokeStyle = "#14284b";
+    }
+
+    function openFullSignature(targetId, titulo) {
+      activeTargetCanvasId = targetId;
+      document.getElementById("sigModalTitle").textContent = titulo || "Assinatura";
+      sigModal.classList.add("active");
+
+      const sourceItem = canvasContexts[targetId];
+      const snapshot = sourceItem ? sourceItem.canvas.toDataURL("image/png") : null;
+
+      requestAnimationFrame(() => {
+        const rect = sigModalCanvas.getBoundingClientRect();
+        sigModalCanvas.width = Math.max(Math.floor(rect.width), 300);
+        sigModalCanvas.height = Math.max(Math.floor(rect.height), 220);
+        sigModalCtx.clearRect(0, 0, sigModalCanvas.width, sigModalCanvas.height);
+        styleModalContext();
+
+        if (snapshot) {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(sigModalCanvas.width / img.width, sigModalCanvas.height / img.height);
+            const w = img.width * scale;
+            const h = img.height * scale;
+            const x = (sigModalCanvas.width - w) / 2;
+            const y = (sigModalCanvas.height - h) / 2;
+            sigModalCtx.drawImage(img, x, y, w, h);
+          };
+          img.src = snapshot;
+        }
+      });
+    }
+
+    function clearModalCanvas() {
+      sigModalCtx.clearRect(0, 0, sigModalCanvas.width, sigModalCanvas.height);
+    }
+
+    function closeFullSignature() {
+      sigModal.classList.remove("active");
+      activeTargetCanvasId = null;
+      modalDrawing = false;
+    }
+
+    function saveFullSignature() {
+      if (!activeTargetCanvasId) return;
+      const targetItem = canvasContexts[activeTargetCanvasId];
+      if (targetItem) {
+        const dataUrl = sigModalCanvas.toDataURL("image/png");
+        const img = new Image();
+        img.onload = () => {
+          targetItem.ctx.clearRect(0, 0, targetItem.canvas.width, targetItem.canvas.height);
+          const scale = Math.min(targetItem.canvas.width / img.width, targetItem.canvas.height / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          const x = (targetItem.canvas.width - w) / 2;
+          const y = (targetItem.canvas.height - h) / 2;
+          targetItem.ctx.drawImage(img, x, y, w, h);
+        };
+        img.src = dataUrl;
+      }
+      closeFullSignature();
+    }
+
+    function getModalPos(e) {
+      const rect = sigModalCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    sigModalCanvas.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      modalDrawing = true;
+      styleModalContext();
+      const pos = getModalPos(e);
+      sigModalCtx.beginPath();
+      sigModalCtx.moveTo(pos.x, pos.y);
+    });
+
+    sigModalCanvas.addEventListener("mousemove", (e) => {
+      if (!modalDrawing) return;
+      e.preventDefault();
+      const pos = getModalPos(e);
+      sigModalCtx.lineTo(pos.x, pos.y);
+      sigModalCtx.stroke();
+    });
+
+    window.addEventListener("mouseup", () => {
+      modalDrawing = false;
+    });
+
+    sigModalCanvas.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      modalDrawing = true;
+      styleModalContext();
+      const pos = getModalPos(e);
+      sigModalCtx.beginPath();
+      sigModalCtx.moveTo(pos.x, pos.y);
+    }, { passive: false });
+
+    sigModalCanvas.addEventListener("touchmove", (e) => {
+      if (!modalDrawing) return;
+      e.preventDefault();
+      const pos = getModalPos(e);
+      sigModalCtx.lineTo(pos.x, pos.y);
+      sigModalCtx.stroke();
+    }, { passive: false });
+
+    window.addEventListener("touchend", () => {
+      modalDrawing = false;
+    }, { passive: false });
 
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
