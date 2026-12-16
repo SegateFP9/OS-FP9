@@ -785,63 +785,67 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
 
-    // Renderiza exatamente o símbolo do escudo enviado na imagem (metade azul e metade laranja com recorte diagonal)
+    // Renderiza fielmente o símbolo do escudo enviado em 0D2F0B91-6E00-4241-96BF-61611F8C668A.png
     function criarDataUrlEscudo() {
       const c = document.createElement("canvas");
-      c.width = 260;
-      c.height = 280;
+      c.width = 300;
+      c.height = 310;
       const ctx = c.getContext("2d");
       ctx.clearRect(0, 0, c.width, c.height);
 
-      // Metade esquerda azul-marinho (#14284b)
+      // Metade esquerda azul-marinho (#14284b): barra superior, recorte em S, e base inclinada
       ctx.fillStyle = "#14284b";
       ctx.beginPath();
-      ctx.moveTo(123, 24);
-      ctx.lineTo(36, 52);
-      ctx.lineTo(46, 134);
-      ctx.lineTo(123, 114);
-      ctx.lineTo(123, 88);
-      ctx.lineTo(74, 102);
-      ctx.lineTo(68, 72);
-      ctx.lineTo(123, 55);
+      ctx.moveTo(143, 28);
+      ctx.lineTo(52, 54);
+      ctx.lineTo(54, 72);
+      ctx.quadraticCurveTo(64, 78, 60, 88);
+      ctx.lineTo(66, 152);
+      ctx.lineTo(143, 134);
+      ctx.lineTo(143, 108);
+      ctx.lineTo(88, 122);
+      ctx.lineTo(84, 86);
+      ctx.lineTo(143, 68);
       ctx.closePath();
       ctx.fill();
 
       // Parte inferior esquerda azul-marinho separada pelo corte diagonal
       ctx.beginPath();
-      ctx.moveTo(49, 148);
-      ctx.lineTo(55, 178);
-      ctx.quadraticCurveTo(66, 222, 123, 254);
-      ctx.lineTo(123, 214);
-      ctx.quadraticCurveTo(86, 194, 80, 158);
-      ctx.lineTo(123, 144);
-      ctx.lineTo(123, 126);
+      ctx.moveTo(68, 168);
+      ctx.lineTo(74, 198);
+      ctx.quadraticCurveTo(84, 244, 143, 276);
+      ctx.lineTo(143, 232);
+      ctx.quadraticCurveTo(104, 212, 98, 178);
+      ctx.lineTo(143, 164);
+      ctx.lineTo(143, 146);
       ctx.closePath();
       ctx.fill();
 
-      // Metade direita laranja (#f26522)
+      // Metade direita laranja (#f26522): barra superior e recorte espelhado
       ctx.fillStyle = "#f26522";
       ctx.beginPath();
-      ctx.moveTo(137, 24);
-      ctx.lineTo(224, 52);
-      ctx.lineTo(214, 134);
-      ctx.lineTo(137, 114);
-      ctx.lineTo(137, 88);
-      ctx.lineTo(186, 102);
-      ctx.lineTo(192, 72);
-      ctx.lineTo(137, 55);
+      ctx.moveTo(157, 28);
+      ctx.lineTo(248, 54);
+      ctx.lineTo(246, 72);
+      ctx.quadraticCurveTo(236, 78, 240, 88);
+      ctx.lineTo(234, 152);
+      ctx.lineTo(157, 134);
+      ctx.lineTo(157, 108);
+      ctx.lineTo(212, 122);
+      ctx.lineTo(216, 86);
+      ctx.lineTo(157, 68);
       ctx.closePath();
       ctx.fill();
 
       // Parte inferior direita laranja separada pelo corte diagonal
       ctx.beginPath();
-      ctx.moveTo(211, 148);
-      ctx.lineTo(205, 178);
-      ctx.quadraticCurveTo(194, 222, 137, 254);
-      ctx.lineTo(137, 214);
-      ctx.quadraticCurveTo(174, 194, 180, 158);
-      ctx.lineTo(137, 144);
-      ctx.lineTo(137, 126);
+      ctx.moveTo(232, 168);
+      ctx.lineTo(226, 198);
+      ctx.quadraticCurveTo(216, 244, 157, 276);
+      ctx.lineTo(157, 232);
+      ctx.quadraticCurveTo(196, 212, 202, 178);
+      ctx.lineTo(157, 164);
+      ctx.lineTo(157, 146);
       ctx.closePath();
       ctx.fill();
 
