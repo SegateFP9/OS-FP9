@@ -785,47 +785,63 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
 
-    // Renderiza o escudo SEGATE FP9 em PNG nítido via canvas para não cortar no celular nem no PDF
+    // Renderiza exatamente o símbolo do escudo enviado na imagem (metade azul e metade laranja com recorte diagonal)
     function criarDataUrlEscudo() {
       const c = document.createElement("canvas");
-      c.width = 240;
-      c.height = 264;
+      c.width = 260;
+      c.height = 280;
       const ctx = c.getContext("2d");
       ctx.clearRect(0, 0, c.width, c.height);
 
-      // Metade esquerda azul-marinho com recorte diagonal interno
+      // Metade esquerda azul-marinho (#14284b)
       ctx.fillStyle = "#14284b";
       ctx.beginPath();
-      ctx.moveTo(114, 22);
-      ctx.lineTo(28, 48);
-      ctx.lineTo(40, 154);
-      ctx.quadraticCurveTo(48, 206, 114, 238);
-      ctx.lineTo(114, 194);
-      ctx.lineTo(74, 172);
-      ctx.lineTo(70, 138);
-      ctx.lineTo(114, 122);
-      ctx.lineTo(114, 88);
-      ctx.lineTo(62, 106);
-      ctx.lineTo(56, 70);
-      ctx.lineTo(114, 52);
+      ctx.moveTo(123, 24);
+      ctx.lineTo(36, 52);
+      ctx.lineTo(46, 134);
+      ctx.lineTo(123, 114);
+      ctx.lineTo(123, 88);
+      ctx.lineTo(74, 102);
+      ctx.lineTo(68, 72);
+      ctx.lineTo(123, 55);
       ctx.closePath();
       ctx.fill();
 
-      // Metade direita laranja com recorte diagonal interno
+      // Parte inferior esquerda azul-marinho separada pelo corte diagonal
+      ctx.beginPath();
+      ctx.moveTo(49, 148);
+      ctx.lineTo(55, 178);
+      ctx.quadraticCurveTo(66, 222, 123, 254);
+      ctx.lineTo(123, 214);
+      ctx.quadraticCurveTo(86, 194, 80, 158);
+      ctx.lineTo(123, 144);
+      ctx.lineTo(123, 126);
+      ctx.closePath();
+      ctx.fill();
+
+      // Metade direita laranja (#f26522)
       ctx.fillStyle = "#f26522";
       ctx.beginPath();
-      ctx.moveTo(126, 22);
-      ctx.lineTo(212, 48);
-      ctx.lineTo(200, 154);
-      ctx.quadraticCurveTo(192, 206, 126, 238);
-      ctx.lineTo(126, 194);
-      ctx.lineTo(166, 172);
-      ctx.lineTo(170, 138);
-      ctx.lineTo(126, 122);
-      ctx.lineTo(126, 88);
-      ctx.lineTo(178, 106);
-      ctx.lineTo(184, 70);
-      ctx.lineTo(126, 52);
+      ctx.moveTo(137, 24);
+      ctx.lineTo(224, 52);
+      ctx.lineTo(214, 134);
+      ctx.lineTo(137, 114);
+      ctx.lineTo(137, 88);
+      ctx.lineTo(186, 102);
+      ctx.lineTo(192, 72);
+      ctx.lineTo(137, 55);
+      ctx.closePath();
+      ctx.fill();
+
+      // Parte inferior direita laranja separada pelo corte diagonal
+      ctx.beginPath();
+      ctx.moveTo(211, 148);
+      ctx.lineTo(205, 178);
+      ctx.quadraticCurveTo(194, 222, 137, 254);
+      ctx.lineTo(137, 214);
+      ctx.quadraticCurveTo(174, 194, 180, 158);
+      ctx.lineTo(137, 144);
+      ctx.lineTo(137, 126);
       ctx.closePath();
       ctx.fill();
 
