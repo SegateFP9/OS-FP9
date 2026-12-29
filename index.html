@@ -209,13 +209,21 @@
       accent-color: var(--orange-main);
     }
 
-    .date-wrap {
+    .date-time-group {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       font-size: 13px;
       font-weight: 700;
       color: var(--blue-dark);
+    }
+
+    .date-wrap,
+    .time-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .date-wrap input {
@@ -224,6 +232,16 @@
       padding: 4px 7px;
       font-size: 13px;
       background: #fff;
+    }
+
+    .time-badge {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue-dark);
     }
 
     .client-box {
@@ -477,8 +495,16 @@
       vertical-align: middle;
     }
 
+    .doc-footer-meta {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     .doc-footer-slogan-wrap {
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .doc-footer-slogan {
@@ -522,8 +548,8 @@
     }
 
     .pdf-logo-only {
-      width: 80px;
-      height: 80px;
+      width: 78px;
+      height: 78px;
       flex-shrink: 0;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -564,13 +590,15 @@
 
     .pdf-meta-line {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 5px 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #14284b;
     }
@@ -584,7 +612,7 @@
       border-left: 4px solid #14284b;
       border-radius: 6px;
       padding: 8px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .pdf-info-label {
@@ -605,7 +633,7 @@
       border: 1px solid #14284b;
       border-radius: 6px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       background: #ffffff;
     }
 
@@ -618,14 +646,14 @@
     }
 
     .pdf-box-body {
-      min-height: 76px;
+      min-height: 72px;
       padding: 6px 10px;
       font-size: 12.5px;
-      line-height: 22px;
+      line-height: 21px;
       color: #0f172a;
       white-space: pre-wrap;
       word-break: break-word;
-      background: repeating-linear-gradient(to bottom, #ffffff 0px, #ffffff 21px, #e2e8f0 22px);
+      background: repeating-linear-gradient(to bottom, #ffffff 0px, #ffffff 20px, #e2e8f0 21px);
     }
 
     .pdf-agree {
@@ -639,7 +667,7 @@
       border-left: 4px solid #f26522;
       border-radius: 6px;
       padding: 6px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .pdf-sigs {
@@ -675,7 +703,7 @@
       border: 1px dashed #94a3b8;
       border-radius: 5px;
       background: #ffffff;
-      height: 90px;
+      height: 86px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -689,7 +717,7 @@
     }
 
     .pdf-footer {
-      margin-top: 10px;
+      margin-top: 9px;
       padding-top: 7px;
       border-top: 1px solid #cbd5e1;
       text-align: center;
@@ -703,6 +731,13 @@
       font-size: 11px;
       font-weight: 700;
       color: #14284b;
+    }
+
+    .pdf-footer-sub {
+      margin-top: 3px;
+      font-size: 10px;
+      color: #475569;
+      line-height: 1.4;
     }
 
     .pdf-footer-slogan {
@@ -768,9 +803,15 @@
             <label class="tipo-option"><input type="radio" name="tipoAtendimento" value="Preventivo" checked /><span>Preventivo</span></label>
             <label class="tipo-option"><input type="radio" name="tipoAtendimento" value="Corretivo" /><span>Corretivo</span></label>
           </div>
-          <div class="date-wrap">
-            <label for="dataOs">Data:</label>
-            <input type="date" id="dataOs" />
+          <div class="date-time-group">
+            <div class="date-wrap">
+              <label for="dataOs">Data:</label>
+              <input type="date" id="dataOs" />
+            </div>
+            <div class="time-wrap">
+              <span>Hora PDF:</span>
+              <span class="time-badge" id="horaPdfPreview">--:--</span>
+            </div>
           </div>
         </div>
       </div>
@@ -832,7 +873,7 @@
           <button type="button" class="tech-tab active" data-tech="Samuel de Morais">Samuel de Morais</button>
           <button type="button" class="tech-tab" data-tech="Reginaldo Rodrigo">Reginaldo Rodrigo</button>
           <button type="button" class="tech-tab" data-tech="Paulo Henrique">Paulo Henrique</button>
-          <button type="button" class="tech-tab" data-tech="Ebertom">Ebertom</button>
+          <button type="button" class="tech-tab" data-tech="WÉBERTON FERREIRA">WÉBERTON FERREIRA</button>
         </div>
         <div class="field-group">
           <label for="nomeTecnico">Nome</label>
@@ -853,6 +894,10 @@
       <div class="doc-footer-main">
         <img class="shield-img-footer js-shield-img" src="./IMG_0617.png" alt="" />
         <span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span>
+      </div>
+      <div class="doc-footer-meta">
+        CNPJ: 26.712.375/0001-78 • Rua Doutor Antonio Asmar Kobbaz, 287<br />
+        Condominio Residencial Real Ville, Pindamonhangaba - SP
       </div>
       <div class="doc-footer-slogan-wrap">
         <span class="doc-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span>
@@ -881,9 +926,27 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfe3GWSFMP6EDDBOgk5FOPOseAMCCnTExpHEL-n9uOmv8Sdjk_HqaBVizjubNnVj1u/exec";
     const SHIELD_SRC = "./IMG_0617.png";
+    const EMPRESA_CNPJ = "26.712.375/0001-78";
+    const EMPRESA_ENDERECO = "Rua Doutor Antonio Asmar Kobbaz, 287, Condominio Residencial Real Ville, Pindamonhangaba - SP";
+    const OS_SEQ_STORAGE_KEY = "segate_fp9_os_seq";
 
-    function gerarNumeroOS() {
-      return String(Math.floor(Math.random() * 10000)).padStart(4, "0");
+    function formatarSeq4(num) {
+      const n = Math.min(Math.max(parseInt(num, 10) || 1, 1), 9999);
+      return String(n).padStart(4, "0");
+    }
+
+    function obterProximoNumeroOS() {
+      const atual = parseInt(localStorage.getItem(OS_SEQ_STORAGE_KEY) || "0", 10);
+      const proximo = atual >= 9999 ? 1 : atual + 1;
+      return formatarSeq4(proximo);
+    }
+
+    function confirmarSequenciaUsada(osAtual) {
+      const limpo = String(osAtual || "").replace(/\D/g, "");
+      if (!limpo) return;
+      const valor = Math.min(Math.max(parseInt(limpo, 10) || 1, 1), 9999);
+      localStorage.setItem(OS_SEQ_STORAGE_KEY, String(valor));
+      document.getElementById("osNumber").value = formatarSeq4(valor >= 9999 ? 1 : valor + 1);
     }
 
     function definirDataHoje() {
@@ -894,8 +957,23 @@
       document.getElementById("dataOs").value = `${ano}-${mes}-${dia}`;
     }
 
-    document.getElementById("osNumber").value = gerarNumeroOS();
+    function obterHoraAtualFormatada() {
+      const agora = new Date();
+      return agora.toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    const osInputEl = document.getElementById("osNumber");
+    osInputEl.value = obterProximoNumeroOS();
+    osInputEl.addEventListener("blur", () => {
+      osInputEl.value = formatarSeq4(osInputEl.value);
+    });
+
     definirDataHoje();
+    document.getElementById("horaPdfPreview").textContent = obterHoraAtualFormatada().slice(0, 5);
 
     const flowFields = Array.from(document.querySelectorAll(".flow-field"));
     let currentIndex = 0;
@@ -1159,7 +1237,7 @@
     function getFileName() {
       const clienteParte = sanitizarParteNome(document.getElementById("cliente").value, "Cliente");
       const dataParte = sanitizarParteNome(formatarDataBr(document.getElementById("dataOs").value), "Data");
-      const osParte = sanitizarParteNome(document.getElementById("osNumber").value, "0000");
+      const osParte = sanitizarParteNome(formatarSeq4(document.getElementById("osNumber").value), "0001");
       return `${clienteParte}_${dataParte}_${osParte}.pdf`;
     }
 
@@ -1177,8 +1255,8 @@
       );
     }
 
-    function construirFolhaPdf() {
-      const osNum = (document.getElementById("osNumber").value || "").trim();
+    function construirFolhaPdf(horaGeracao) {
+      const osNum = formatarSeq4(document.getElementById("osNumber").value);
       const tipo = document.querySelector('input[name="tipoAtendimento"]:checked')?.value || "Preventivo";
       const dataBr = formatarDataBr(document.getElementById("dataOs").value).replace(/-/g, "/");
       const cliente = document.getElementById("cliente").value || "";
@@ -1201,13 +1279,15 @@
       wrapper.style.opacity = "0.01";
       wrapper.style.pointerEvents = "none";
 
-      wrapper.innerHTML = `<div class="pdf-capture-box"><div class="pdf-header"><div class="pdf-logo-only"><img src="${SHIELD_SRC}" alt="Símbolo SEGATE FP9" style="width:100%;height:100%;object-fit:contain;display:block;" /></div><div class="pdf-header-info"><div class="pdf-title-line"><h2>ORDEM DE SERVIÇO</h2><span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span></div><div class="pdf-meta-line"><span>Tipo: <strong>${escapeHtml(tipo)}</strong></span><span>Data: <strong>${escapeHtml(dataBr)}</strong></span></div></div></div><div class="pdf-info-grid"><div><div class="pdf-info-label">Cliente</div><div class="pdf-info-val">${escapeHtml(cliente)}</div></div><div><div class="pdf-info-label">Cidade</div><div class="pdf-info-val">${escapeHtml(cidade)}</div></div></div><div class="pdf-box"><div class="pdf-box-head">1. Defeito Reclamado</div><div class="pdf-box-body">${escapeHtml(defeito)}</div></div><div class="pdf-box"><div class="pdf-box-head">2. Serviços Efetuados</div><div class="pdf-box-body">${escapeHtml(servicos)}</div></div><div class="pdf-box"><div class="pdf-box-head">3. Equipamentos</div><div class="pdf-box-body">${escapeHtml(equipamentos)}</div></div><div class="pdf-box"><div class="pdf-box-head">4. Observação</div><div class="pdf-box-body">${escapeHtml(observacao)}</div></div><div class="pdf-agree">Declaro estar de acordo com o serviço realizado conforme descrito acima</div><div class="pdf-sigs"><div class="pdf-sig-card"><h4>Responsável no Local</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeResp)}</div><div class="pdf-sig-img-box"><img src="${sigCliUrl}" alt="Assinatura Responsável" /></div></div><div class="pdf-sig-card"><h4>Técnico Responsável</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeTec)}</div><div class="pdf-sig-img-box"><img src="${sigTecUrl}" alt="Assinatura Técnico" /></div></div></div><div class="pdf-footer"><div class="pdf-footer-main"><img src="${SHIELD_SRC}" alt="" style="width:13px;height:14px;object-fit:contain;display:inline-block;vertical-align:middle;" /><span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span></div><div><span class="pdf-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span></div></div></div>`;
+      wrapper.innerHTML = `<div class="pdf-capture-box"><div class="pdf-header"><div class="pdf-logo-only"><img src="${SHIELD_SRC}" alt="Símbolo SEGATE FP9" style="width:100%;height:100%;object-fit:contain;display:block;" /></div><div class="pdf-header-info"><div class="pdf-title-line"><h2>ORDEM DE SERVIÇO</h2><span class="pdf-os-badge">OS: ${escapeHtml(osNum)}</span></div><div class="pdf-meta-line"><span>Tipo: <strong>${escapeHtml(tipo)}</strong></span><span>Data: <strong>${escapeHtml(dataBr)}</strong></span><span>Hora: <strong>${escapeHtml(horaGeracao)}</strong></span></div></div></div><div class="pdf-info-grid"><div><div class="pdf-info-label">Cliente</div><div class="pdf-info-val">${escapeHtml(cliente)}</div></div><div><div class="pdf-info-label">Cidade</div><div class="pdf-info-val">${escapeHtml(cidade)}</div></div></div><div class="pdf-box"><div class="pdf-box-head">1. Defeito Reclamado</div><div class="pdf-box-body">${escapeHtml(defeito)}</div></div><div class="pdf-box"><div class="pdf-box-head">2. Serviços Efetuados</div><div class="pdf-box-body">${escapeHtml(servicos)}</div></div><div class="pdf-box"><div class="pdf-box-head">3. Equipamentos</div><div class="pdf-box-body">${escapeHtml(equipamentos)}</div></div><div class="pdf-box"><div class="pdf-box-head">4. Observação</div><div class="pdf-box-body">${escapeHtml(observacao)}</div></div><div class="pdf-agree">Declaro estar de acordo com o serviço realizado conforme descrito acima</div><div class="pdf-sigs"><div class="pdf-sig-card"><h4>Responsável no Local</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeResp)}</div><div class="pdf-sig-img-box"><img src="${sigCliUrl}" alt="Assinatura Responsável" /></div></div><div class="pdf-sig-card"><h4>Técnico Responsável</h4><div class="pdf-sig-name">Nome: ${escapeHtml(nomeTec)}</div><div class="pdf-sig-img-box"><img src="${sigTecUrl}" alt="Assinatura Técnico" /></div></div></div><div class="pdf-footer"><div class="pdf-footer-main"><img src="${SHIELD_SRC}" alt="" style="width:13px;height:14px;object-fit:contain;display:inline-block;vertical-align:middle;" /><span>SEGATE FP9 • (12) 98878-1970 • contato@fp9.com.br</span></div><div class="pdf-footer-sub">CNPJ: ${escapeHtml(EMPRESA_CNPJ)} • ${escapeHtml(EMPRESA_ENDERECO)}</div><div><span class="pdf-footer-slogan">VIGILANCIA, ZELADORIA E SEGURANÇA ELETRONICA</span></div></div></div>`;
       return wrapper;
     }
 
     async function gerarPdfBlob() {
       if (typeof html2pdf === "undefined") throw new Error("Biblioteca html2pdf indisponível.");
-      const wrapper = construirFolhaPdf();
+      const horaGeracao = obterHoraAtualFormatada();
+      document.getElementById("horaPdfPreview").textContent = horaGeracao.slice(0, 5);
+      const wrapper = construirFolhaPdf(horaGeracao);
       document.body.appendChild(wrapper);
       const target = wrapper.firstElementChild;
       await aguardarImagens(target);
@@ -1237,7 +1317,7 @@
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ fileName, mimeType: "application/pdf", base64: base64Data, osNumber: document.getElementById("osNumber").value, cliente: document.getElementById("cliente").value, cidade: document.getElementById("cidade").value, tecnico: document.getElementById("nomeTecnico").value })
+        body: JSON.stringify({ fileName, mimeType: "application/pdf", base64: base64Data, osNumber: formatarSeq4(document.getElementById("osNumber").value), cliente: document.getElementById("cliente").value, cidade: document.getElementById("cidade").value, tecnico: document.getElementById("nomeTecnico").value })
       });
       return await response.json();
     }
@@ -1247,6 +1327,7 @@
     document.getElementById("btnPdfOnly").addEventListener("click", async () => {
       try {
         statusBar.textContent = "Gerando PDF...";
+        const osUsada = formatarSeq4(document.getElementById("osNumber").value);
         const blob = await gerarPdfBlob();
         const fileName = getFileName();
         const url = URL.createObjectURL(blob);
@@ -1257,6 +1338,7 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 2500);
+        confirmarSequenciaUsada(osUsada);
         statusBar.textContent = `PDF gerado: ${fileName}`;
       } catch (err) {
         statusBar.textContent = `Erro ao gerar PDF: ${err.message || err}`;
@@ -1266,6 +1348,7 @@
     document.getElementById("btnShareWhatsApp").addEventListener("click", async () => {
       try {
         statusBar.textContent = "Gerando PDF...";
+        const osUsada = formatarSeq4(document.getElementById("osNumber").value);
         const fileName = getFileName();
         const blob = await gerarPdfBlob();
         const file = new File([blob], fileName, { type: "application/pdf" });
@@ -1275,7 +1358,8 @@
         }
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           statusBar.textContent = "Abrindo opções de compartilhamento...";
-          await navigator.share({ title: fileName, text: `Ordem de Serviço ${document.getElementById("osNumber").value} - ${document.getElementById("cliente").value}`, files: [file] });
+          await navigator.share({ title: fileName, text: `Ordem de Serviço ${osUsada} - ${document.getElementById("cliente").value}`, files: [file] });
+          confirmarSequenciaUsada(osUsada);
           statusBar.textContent = `Pronto! ${fileName} compartilhado.`;
         } else {
           const url = URL.createObjectURL(blob);
@@ -1286,7 +1370,8 @@
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 2500);
-          const msg = encodeURIComponent(`Segue a Ordem de Serviço ${document.getElementById("osNumber").value} (${document.getElementById("cliente").value}).`);
+          confirmarSequenciaUsada(osUsada);
+          const msg = encodeURIComponent(`Segue a Ordem de Serviço ${osUsada} (${document.getElementById("cliente").value}).`);
           window.open(`https://wa.me/?text=${msg}`, "_blank");
           statusBar.textContent = `${fileName} baixado e WhatsApp aberto para envio.`;
         }
